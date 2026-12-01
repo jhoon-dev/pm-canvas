@@ -20,11 +20,16 @@ final class AppUITests: XCTestCase {
     }
 
     private func dismissKeyboard(_ app: XCUIApplication) {
-        let done = app.buttons["Done"]
-        if done.exists { done.tap() }
-        else {
-            let hide = app.keyboards.buttons["Hide keyboard"]
-            if hide.exists { hide.tap() }
+        let hide = app.keyboards.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "Hide keyboard", "키보드 가리기"
+        )).firstMatch
+        if hide.isHittable {
+            hide.tap()
+        } else {
+            let done = app.buttons.matching(NSPredicate(
+                format: "label == %@ OR label == %@", "Done", "완료"
+            )).firstMatch
+            if done.isHittable { done.tap() }
         }
     }
 

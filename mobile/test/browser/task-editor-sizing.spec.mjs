@@ -2,6 +2,19 @@ import { test, expect } from '@playwright/test';
 import { openView } from './navigation.mjs';
 import { layoutProject } from './fixtures/layout-project.mjs';
 
+test('keeps the tablet editor actions above the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1032, height: 1376 });
+  await page.goto('/');
+  await page.getByRole('button', { name: '＋ 새 프로젝트', exact: true }).click();
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--editor-viewport-height', '1031px');
+    document.documentElement.style.setProperty('--editor-bottom', '345px');
+  });
+  const footer = await page.locator('#editor .dialog-actions').boundingBox();
+  expect(footer.y).toBeGreaterThanOrEqual(0);
+  expect(footer.y + footer.height).toBeLessThanOrEqual(1032);
+});
+
 test('task editor controls fit iPhone portrait and landscape, safe areas and keyboard sizes', async ({
   page,
 }, info) => {
