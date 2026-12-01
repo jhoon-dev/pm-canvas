@@ -126,6 +126,7 @@ try {
   originalProject = fs.readFileSync(projectFile);
   run('npm', ['run', 'build']);
   run('npx', ['cap', 'sync', 'ios']);
+  run('node', ['scripts/resolve-ios-packages.mjs', 'build/StoreDerivedData']);
   const project = xcode.project(projectFile);
   project.parseSync();
   let matched = 0;
