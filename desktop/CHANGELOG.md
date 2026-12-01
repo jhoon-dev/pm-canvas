@@ -1,9 +1,20 @@
 # 변경 이력
 
-## 미출시 / Unreleased
+## 1.11.0
 
-- 앱과 메뉴가 OS의 선호 언어 목록에서 한국어 또는 영어를 선택합니다. 설정에서 직접 지정하거나 시스템 기본값으로 돌아갈 수 있습니다.
-- The app and its menus pick Korean or English from the OS language preferences. Choose either language in settings, or return to System default.
+### 한국어
+
+- 앱과 메뉴는 OS의 선호 언어에 따라 한국어 또는 영어를 표시합니다. 지원 언어가 없으면 영어를 사용하며, 앱 설정에서 언어를 선택하거나 시스템 기본값으로 돌아갈 수 있습니다.
+- 저장하지 않은 프로젝트를 복구할 때도 저장된 언어로 안내합니다.
+- 제품 정보에 개발자 **jhoon-dev**, GitHub Issues 문의, GitHub Pages 개인정보처리방침 및 MIT 라이선스를 표시합니다. 사용자 화면과 문서에서 ToolMoa 표기를 제거했습니다.
+- GitHub README와 설치·스토어 배포 문서를 한국어와 영어로 제공합니다.
+
+### English
+
+- The app and menus follow the OS preference for Korean or English and fall back to English. Choose either language in settings or return to System default.
+- Recovery messages use the saved interface language when reopening unsaved projects.
+- Product information lists developer **jhoon-dev**, support through GitHub Issues, the privacy policy on GitHub Pages, and the MIT license. ToolMoa branding was removed from the interface and documentation.
+- GitHub READMEs and installation and store deployment guides are available in Korean and English.
 
 ## 1.10.2
 

@@ -1,9 +1,18 @@
 # 변경 이력
 
-## 미출시 / Unreleased
+## 0.4.0
 
-- 기기의 선호 언어에 맞춰 한국어 또는 영어로 표시합니다. 프로젝트 목록과 설정에서 언어를 선택할 수 있고, 개인정보 안내와 Excel·CSV 출력에도 적용합니다.
-- The app follows the device's preferred Korean or English language. Choose a language in the project list or settings. The same choice applies to privacy information and Excel and CSV exports.
+### 한국어
+
+- 기기의 선호 언어에 맞춰 한국어 또는 영어를 표시합니다. 프로젝트 목록과 설정에서 언어를 직접 선택할 수 있으며, 오프라인 개인정보 안내와 Excel·CSV 출력에도 적용합니다.
+- 태블릿에서 화면 키보드가 열린 상태로 저장·취소 버튼을 사용할 수 있도록 편집창 위치를 조정했습니다.
+- 개발자 **jhoon-dev**, GitHub Issues 문의, GitHub Pages 개인정보처리방침과 MIT 라이선스 정보를 제공합니다. 사용자 화면과 문서에서 ToolMoa 표기를 제거했습니다.
+
+### English
+
+- The app follows device preferences for Korean or English. Choose a language from the project list or settings. The choice also applies to offline privacy information and Excel and CSV exports.
+- The tablet editor keeps Save and Cancel accessible above the software keyboard.
+- The app lists developer **jhoon-dev**, support through GitHub Issues, the privacy policy on GitHub Pages, and the MIT license. ToolMoa branding was removed from the interface and documentation.
 
 ## 0.3.6
 

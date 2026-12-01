@@ -1,4 +1,4 @@
-# PM Canvas 0.21.10
+# PM Canvas 0.23.0
 
 [버전별 사용 매뉴얼](../docs/manuals/web/0.21.10/README.ko.md)
 [English](README.en.md) · 한국어
