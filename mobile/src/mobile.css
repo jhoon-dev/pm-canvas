@@ -779,6 +779,7 @@ dialog::backdrop {
   background: #19243b66;
 }
 #editor {
+  bottom: var(--editor-bottom, 0px);
   padding: 0;
   overflow: hidden;
   max-height: calc(
@@ -1256,7 +1257,6 @@ dialog::backdrop {
     width: 100%;
     max-width: none;
     top: auto;
-    bottom: var(--editor-bottom, 0px);
     margin: 0;
     border-radius: 18px 18px 0 0;
   }
