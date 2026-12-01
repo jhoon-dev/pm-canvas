@@ -20,7 +20,8 @@ final class AppUITests: XCTestCase {
     }
 
     private func dismissKeyboard(_ app: XCUIApplication) {
-        let hide = app.keyboards.buttons.matching(NSPredicate(
+        let keyboard = app.keyboards.firstMatch
+        let hide = keyboard.buttons.matching(NSPredicate(
             format: "label == %@ OR label == %@", "Hide keyboard", "키보드 가리기"
         )).firstMatch
         if hide.isHittable {
@@ -31,11 +32,18 @@ final class AppUITests: XCTestCase {
             )).firstMatch
             if done.isHittable { done.tap() }
         }
+        _ = keyboard.waitForNonExistence(timeout: 5)
     }
 
     private func enter(_ text: String, in field: XCUIElement, app: XCUIApplication) {
         XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 10))
         field.tap()
+        // WKWebView may expose a hit point while the iPad dialog is still
+        // moving after the preceding keyboard dismissal. Reacquire the field
+        // only when the first tap did not establish focus, before sending input.
+        if !field.wait(for: \.hasFocus, toEqual: true, timeout: 3) {
+            field.tap()
+        }
         let keyboard = app.keyboards.firstMatch
         // Allow the software keyboard's resize to settle. An attached hardware
         // keyboard (including iPad's input assistant) has no Keyboard element;
