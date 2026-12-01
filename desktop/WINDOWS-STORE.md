@@ -102,4 +102,5 @@ under the user's home folder, outside AppData, without disabling MSIX virtualiza
 Existing EXE profiles are copied once without modifying or deleting the originals.
 Developer website: https://github.com/jhoon-dev/pm-canvas
 Support: https://github.com/jhoon-dev/pm-canvas/issues
+Privacy policy: https://jhoon-dev.github.io/pm-canvas/desktop.html
 ```

@@ -1,9 +1,11 @@
 # PM Canvas 1.10.0 — Windows·macOS
 
 [버전별 사용 매뉴얼 및 데이터 보존 안내](../docs/manuals/desktop/1.9.1/README.ko.md)
-Developer **jhoon-dev** · Brand **Toolmoa** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../README.md#제품-식별표기-규칙)을 따릅니다.
+Developer **jhoon-dev** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../docs/product-identity.md)을 따릅니다.
 
-[개인정보처리방침 / Privacy policy](PRIVACY.md). 앱의 **파일 옵션 → 개인정보처리방침** 또는 네이티브 **파일** 메뉴에서도 확인할 수 있습니다.
+[개인정보처리방침 / Privacy policy](https://jhoon-dev.github.io/pm-canvas/desktop.html) · [문의 / Support](https://github.com/jhoon-dev/pm-canvas/issues) · [MIT License](../LICENSE)
+
+앱의 **파일 옵션 → 개인정보처리방침** 또는 네이티브 **파일** 메뉴에서도 확인할 수 있습니다.
 
 macOS의 App Store 배포는 [Mac App Store 설정·빌드·제출 안내](MAC-APP-STORE.md)를 따릅니다. Apple Silicon·Intel universal MAS 빌드를 지원하며, 서명·샌드박스 실행·심사·실제 게시 상태를 별도로 확인합니다.
 

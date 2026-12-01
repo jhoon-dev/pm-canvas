@@ -38,7 +38,8 @@ import { DesktopWeeklyAi } from './weekly-ai.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const metadata = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
-const PRIVACY_POLICY = 'https://github.com/jhoon-dev/pm-canvas/blob/main/desktop/PRIVACY.md';
+const PRIVACY_POLICY = 'https://jhoon-dev.github.io/pm-canvas/desktop.html';
+const SUPPORT_URL = 'https://github.com/jhoon-dev/pm-canvas/issues';
 const testing = !app.isPackaged && process.env.PMCANVAS_DESKTOP_TEST === '1';
 // Keep existing recovery, preferences and Chromium storage across the display-name change.
 if (!app.commandLine.hasSwitch('user-data-dir')) {
@@ -603,6 +604,7 @@ else {
       });
       handle('openRelease', () => shell.openExternal(updates.url), false);
       handle('privacyPolicy', () => shell.openExternal(PRIVACY_POLICY), false);
+      handle('support', () => shell.openExternal(SUPPORT_URL), false);
       handle('timeZone', (value) => {
         if (editing || document.anyDirty || excelImport.current)
           throw Error(ui('변경사항을 저장하거나 취소한 뒤 시간대를 바꿔 주세요.'));
@@ -626,7 +628,7 @@ else {
           platform: process.platform,
           displayName: metadata.productName,
           developer: typeof metadata.author === 'string' ? metadata.author : metadata.author.name,
-          brand: metadata.brand,
+          license: metadata.license,
         }),
         false,
       );

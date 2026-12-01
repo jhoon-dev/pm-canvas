@@ -10,6 +10,8 @@ Connect WBS, Gantt schedules, staffing and weekly reports, with Excel and projec
 
 [Product scope and priorities](docs/product-scope.md) · [한국어](README.md)
 
+Developer **jhoon-dev** · [Support and bug reports](https://github.com/jhoon-dev/pm-canvas/issues) · [Privacy and legal notices](https://jhoon-dev.github.io/pm-canvas/) · [MIT License](LICENSE)
+
 | Directory                     | Purpose                                               |
 | ----------------------------- | ----------------------------------------------------- |
 | [web/](web/README.en.md)      | Self-hosted Node.js and PostgreSQL web application    |

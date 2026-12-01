@@ -36,6 +36,7 @@ contextBridge.exposeInMainWorld(
     applyUpdate: () => call('applyUpdate'),
     openRelease: () => call('openRelease'),
     openPrivacyPolicy: () => call('privacyPolicy'),
+    openSupport: () => call('support'),
     replace: (project, revision) => call('replace', project, revision),
     undo: (revision) => call('undo', revision),
     redo: (revision) => call('redo', revision),

@@ -18,6 +18,7 @@ const paths = [
   '.prettierrc.json',
   '.github/workflows/ci.yml',
   '.github/workflows/codeql.yml',
+  'LICENSE',
   'README.md',
   'README.en.md',
   'docs/product-scope.md',

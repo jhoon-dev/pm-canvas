@@ -8,7 +8,7 @@ App Store Connect의 신규 앱 등록이 **계약 업데이트** 안내로 차�
 
 ## 앱과 서명 자료
 
-개발자는 **jhoon-dev**, 브랜드는 **Toolmoa**, 표시 이름은 **PM Canvas**, Bundle ID는 **`app.toolmoa.pmcanvas`**로 통일합니다. [공통 표기 규칙](../README.md#제품-식별표기-규칙)을 따릅니다. Apple 계정의 법적 판매자명·팀 정보는 실제 등록 정보를 사용하며, 표시 이름에 개발자명·브랜드·플랫폼 접미사를 붙이지 않습니다. 빌드 산출물 내부의 앱 번들은 `PM Canvas.app`입니다.
+개발자는 **jhoon-dev**, 표시 이름은 **PM Canvas**, Bundle ID는 **`app.toolmoa.pmcanvas`**로 통일합니다. [공통 표기 규칙](../docs/product-identity.md)을 따릅니다. Apple 계정의 법적 판매자명·팀 정보는 실제 등록 정보를 사용하며, 표시 이름에 개발자명·플랫폼 접미사를 붙이지 않습니다. 빌드 산출물 내부의 앱 번들은 `PM Canvas.app`입니다.
 
 1. [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list)에서 명시적 App ID **`app.toolmoa.pmcanvas`**, 설명 **PM Canvas**를 사용합니다. 데스크톱 패키지 설정의 `build.appId`·`build.mac.appId`, 모바일 `appId`, iOS Bundle Identifier, Android application ID도 같은 값입니다.
 2. [App Store Connect의 PM Canvas](https://appstoreconnect.apple.com/apps/6829387538/distribution/info)를 사용합니다. Apple ID는 **6829387538**, Bundle ID는 **`app.toolmoa.pmcanvas`**입니다. 현재 데스크톱 소스 버전은 **1.9.1**입니다. Mac App Store 배포에는 이 버전으로 서명·업로드·실기기 검증을 별도로 완료해야 합니다.
@@ -67,7 +67,7 @@ MAS는 GitHub 설치 파일을 내려받지 않고 Mac App Store 업데이트 �
 - Excel 가져오기·작업 프로세스·템플릿·Excel/CSV/JSON 내보내기.
 - 한국어·영어, 개인정보처리방침 링크, Mac App Store 업데이트 이동.
 
-App Store Connect에서 현재 데스크톱 버전 **1.9.1**, 생산성 카테고리, 연령 등급, 실제 개인정보 처리 내역, 지원 URL, 개인정보처리방침 URL, macOS 스크린샷, 가격·지역·심사 연락처·심사 메모를 작성하고 처리된 빌드를 선택합니다. 가격·지역·법적 선언·연락처는 소유자가 확정합니다. 앱은 오프라인·계정 없이 사용하며 프로젝트를 개발자 서버로 수집하지 않습니다. 개인정보 표시의 최종 답변은 Apple 질문과 [실제 방침](PRIVACY.md)을 대조합니다. App Review 승인과 출시 설정이 완료되어야 실제 게시됩니다.
+App Store Connect에서 현재 데스크톱 버전 **1.9.1**, 생산성 카테고리, 연령 등급, 실제 개인정보 처리 내역, [지원 URL](https://github.com/jhoon-dev/pm-canvas/issues), [개인정보처리방침 URL](https://jhoon-dev.github.io/pm-canvas/desktop.html), macOS 스크린샷, 가격·지역·심사 연락처·심사 메모를 작성하고 처리된 빌드를 선택합니다. 가격·지역·법적 선언·연락처는 소유자가 확정합니다. 앱은 오프라인·계정 없이 사용하며 프로젝트를 개발자 서버로 수집하지 않습니다. 개인정보 표시의 최종 답변은 Apple 질문과 [실제 방침](PRIVACY.md)을 대조합니다. App Review 승인과 출시 설정이 완료되어야 실제 게시됩니다.
 
 ## 근거
 

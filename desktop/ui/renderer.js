@@ -775,6 +775,10 @@ async function command(name, tabId) {
     await run(() => api.openPrivacyPolicy());
     return;
   }
+  if (name === 'support') {
+    await run(() => api.openSupport());
+    return;
+  }
   if (editor || importing) {
     toast(ui('입력창의 변경사항을 먼저 적용하거나 취소해 주세요.'));
     return;
@@ -1375,6 +1379,7 @@ $('#settingsNavigation').innerHTML = Object.entries(SETTINGS_SECTIONS)
   .join('');
 $('#aboutVersion').textContent = applicationInfo.version || '—';
 $('#aboutDeveloper').textContent = applicationInfo.developer || '—';
+$('#aboutLicense').textContent = applicationInfo.license || '—';
 
 const managementUi = installManagementUi({
   generateWeeklyDraft: async (fields) => {
