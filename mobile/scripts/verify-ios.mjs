@@ -48,6 +48,7 @@ try {
     'ios/App/App.xcodeproj',
     '-scheme',
     'App',
+    '-onlyUsePackageVersionsFromResolvedFile',
     '-derivedDataPath',
     'build/DerivedData',
     'CODE_SIGNING_ALLOWED=NO',

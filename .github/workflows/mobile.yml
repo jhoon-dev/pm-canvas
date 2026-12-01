@@ -112,6 +112,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run sync
       - run: xcodebuild -version
+      - run: node scripts/resolve-ios-packages.mjs build/DerivedData
       - run: npm run test:ios
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
