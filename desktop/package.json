@@ -78,6 +78,7 @@
       "app/bulk-ui.js",
       "app/desktop.css",
       "app/icon.png",
+      "app/LICENSE.txt",
       "app/shared/engine.js",
       "app/shared/task-model.js",
       "app/shared/management.js",
@@ -117,12 +118,6 @@
       "app/holiday-ui.js",
       "app/navigation.js",
       "windows-profile.mjs"
-    ],
-    "extraResources": [
-      {
-        "from": "../LICENSE",
-        "to": "LICENSE.txt"
-      }
     ],
     "asar": true,
     "win": {

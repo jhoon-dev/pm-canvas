@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 
 // Map generated assets back to their canonical, tracked inputs.
 export function sourcePath(file) {
+  if (file === 'app/LICENSE.txt') return 'LICENSE';
   if (file.startsWith('app/shared/')) return 'shared/browser/' + file.slice(11);
   if (file.startsWith('app/model/')) return 'shared/model/' + file.slice(10);
   if (file.startsWith('app/node/')) return 'shared/node/' + file.slice(9);
