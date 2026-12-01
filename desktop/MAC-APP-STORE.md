@@ -1,5 +1,7 @@
 # Mac App Store 배포
 
+[English](MAC-APP-STORE.en.md)
+
 이 문서는 GitHub DMG/ZIP용 [Developer ID·공증 설정](MAC-SETUP.md)과 별개입니다. `Mac App Store` 워크플로는 Apple Silicon·Intel을 포함하는 **universal MAS** 앱을 빌드합니다. 검증 빌드, 서명한 PKG, 업로드, 심사 제출, 실제 게시를 구분합니다. unsigned 검증 ZIP을 App Store에 제출하거나 일반 사용자용 설치본으로 배포하지 않습니다.
 
 ## 계정 계약 확인

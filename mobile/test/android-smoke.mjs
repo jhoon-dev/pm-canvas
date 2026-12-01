@@ -204,6 +204,8 @@ try {
     await stopApp();
     const launch = (await device.shell(`am start -W -n ${appId}/.MainActivity`)).toString();
     assert.doesNotMatch(launch, /Error|Exception/, launch);
+    const firstPage = await (await device.webView({ pkg: appId }, { timeout: 60000 })).page();
+    await firstPage.locator('#languageSelect').selectOption('ko');
     await attach();
     await screenshot('01-projects');
   });

@@ -160,6 +160,7 @@ final class AppUITests: XCTestCase {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(ko)"]
         storeApp = app
         app.launch()
         let web = app.webViews.firstMatch
@@ -229,6 +230,7 @@ final class AppUITests: XCTestCase {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(ko)"]
         storeApp = app
         app.launch()
         let web = app.webViews.firstMatch

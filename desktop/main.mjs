@@ -23,7 +23,13 @@ import { APP_URL, assetPath } from './assets.mjs';
 import { buildReport } from './reports.mjs';
 import { createExcelJobs } from './excel-jobs.mjs';
 import { ExcelImportSession } from './excel-session.mjs';
-import { getLanguage, setLanguage, ui, supportedLanguages } from './app/shared/i18n.js';
+import {
+  getLanguage,
+  preferredLanguage,
+  setLanguage,
+  ui,
+  supportedLanguages,
+} from './app/shared/i18n.js';
 import { getBusinessTimeZone, setBusinessTimeZone } from './app/shared/business-clock.js';
 import { validateProject } from './app/shared/engine.js';
 import { UpdateService, StoreUpdateService, MacStoreUpdateService } from './updates.mjs';
@@ -287,6 +293,8 @@ else {
   void app
     .whenReady()
     .then(async () => {
+      const systemLanguage = preferredLanguage(app.getPreferredSystemLanguages());
+      setLanguage(systemLanguage);
       const preferencesFile = path.join(app.getPath('userData'), 'preferences.json');
       fileAccess = new MacFileAccess({
         enabled: Boolean(process.mas),
@@ -389,7 +397,15 @@ else {
       });
       window.webContents.on('render-process-gone', () => appDialogs.reset());
       window.on('closed', () => appDialogs.reset());
-      handle('dialogsReady', () => appDialogs.connect(), false);
+      const startupDialogs = Promise.withResolvers();
+      handle(
+        'dialogsReady',
+        () => {
+          appDialogs.connect();
+          startupDialogs.resolve();
+        },
+        false,
+      );
       handle('dialogResponse', (id, response) => appDialogs.respond(id, response), false);
       window.webContents.on('will-navigate', (event, url) => {
         if (url !== APP_URL) event.preventDefault();
@@ -569,6 +585,7 @@ else {
         'settings',
         () => ({
           ...preferences.value,
+          systemLanguage,
           timeZone: getBusinessTimeZone(),
           recovery: preferences.recovery,
         }),
@@ -880,6 +897,8 @@ else {
         });
       });
       await window.loadURL(APP_URL);
+      // The renderer applies the stored language before connecting its dialogs.
+      await startupDialogs.promise;
       try {
         const recovery = document.recovery();
         if (recovery?.workspace) {

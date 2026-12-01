@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 미출시 / Unreleased
+
+- 앱과 메뉴가 OS의 선호 언어 목록에서 한국어 또는 영어를 선택합니다. 설정에서 직접 지정하거나 시스템 기본값으로 돌아갈 수 있습니다.
+- The app and its menus pick Korean or English from the OS language preferences. Choose either language in settings, or return to System default.
+
 ## 1.10.2
 
 - 아이콘의 바깥 박스를 제거하고 안쪽 캔버스와 P·일정 막대를 아이콘 전체에 표시합니다.

@@ -1,5 +1,7 @@
 # 배포와 서버 설정
 
+[English](DEPLOYMENT.en.md) · [웹 README](../README.md)
+
 ## 기본 Docker 설치
 
 `npm run setup -- --email admin@example.com`은 비공개 .env·MFA 키와 인증 설정을 만들고 비밀번호를 무작위 생성합니다. 기존 .env는 덮어쓰지 않습니다. `npm run service:up`은 폴더 권한과 이전 키 사본을 확인한 뒤 앱·PostgreSQL 18·백업 작업 서비스를 기동합니다.

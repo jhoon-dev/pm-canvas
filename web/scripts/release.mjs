@@ -21,6 +21,7 @@ const paths = [
   'LICENSE',
   'README.md',
   'README.en.md',
+  'docs/deployment/README.md',
   'docs/product-scope.md',
   'docs/manuals/web',
   'shared',

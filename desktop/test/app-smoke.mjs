@@ -85,6 +85,13 @@ try {
       throw Error('The packaged desktop icon did not load.');
   });
   await page.locator('#content [data-command="new"]').waitFor();
+  const expectedLanguage = await application.evaluate(({ app }) => {
+    const match = app.getPreferredSystemLanguages().find((tag) => /^(en|ko)(-|$)/i.test(tag));
+    return match?.slice(0, 2).toLowerCase() || 'en';
+  });
+  await expect(page.locator('html')).toHaveAttribute('lang', expectedLanguage);
+  const settings = await page.evaluate(() => window.desktop.settings());
+  assert.equal(settings.systemLanguage, expectedLanguage);
   await page.evaluate(() => localStorage.setItem('pmcanvas.language', 'ko'));
   await page.reload();
   checkpoint('language-reload');

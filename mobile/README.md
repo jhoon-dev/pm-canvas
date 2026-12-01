@@ -1,5 +1,7 @@
 # PM Canvas — iPhone·Android
 
+[English](README.en.md)
+
 [버전별 사용 매뉴얼](../docs/manuals/mobile/0.3.2/README.ko.md)
 Developer **jhoon-dev** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../docs/product-identity.md)을 따릅니다. iOS·Android의 홈 화면 이름도 `PM Canvas`입니다.
 

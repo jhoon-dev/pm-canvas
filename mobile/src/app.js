@@ -14,7 +14,14 @@ import './mobile.css';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { escapeHtml as esc } from '../../shared/browser/html.js';
-import { setLanguage } from '../../shared/browser/i18n.js';
+import {
+  getLanguage,
+  languagePreference,
+  localizedMarkup,
+  localizeStatic,
+  saveLanguagePreference,
+  ui,
+} from '../../shared/browser/i18n.js';
 import { today, summary, progress, validDate } from '../../shared/browser/engine.js';
 import {
   setBusinessTimeZone,
@@ -43,7 +50,8 @@ import { uid } from './id.mjs';
 import { privacyContent } from './privacy.js';
 import { version } from '../package.json';
 
-setLanguage('ko');
+document.documentElement.lang = getLanguage();
+localizeStatic(document.documentElement);
 try {
   setBusinessTimeZone(localStorage.getItem('pmcanvas.mobile.timezone') || 'Asia/Seoul');
 } catch {}
@@ -66,7 +74,7 @@ let undo = [],
   initialEditorFields = '';
 const scrollPositions = new Map();
 const mobileViews = projectNavigation('mobile').flatMap((group) => group.views);
-const titles = Object.fromEntries(mobileViews.map((id) => [id, PROJECT_SCREENS[id].title]));
+const titles = Object.fromEntries(mobileViews.map((id) => [id, ui(PROJECT_SCREENS[id].title)]));
 const projectTools = new ProjectTools({
   project: () => record?.project,
   revision: () => record?.revision,
@@ -86,7 +94,7 @@ const projectTools = new ProjectTools({
 });
 
 function toast(message, canUndo = false) {
-  $('#toastText').textContent = message;
+  $('#toastText').textContent = ui(message);
   $('#toastUndo').hidden = !canUndo;
   $('#toast').hidden = false;
   clearTimeout(toastTimer);
@@ -98,7 +106,7 @@ function toast(message, canUndo = false) {
   );
 }
 function errorText(error) {
-  return error?.message || '작업하지 못했습니다. 다시 시도해 주세요.';
+  return ui(error?.message || '작업하지 못했습니다. 다시 시도해 주세요.');
 }
 async function run(action) {
   if (busy) return;
@@ -123,13 +131,13 @@ async function run(action) {
   }
 }
 function button(label, action, style = '', extra = '') {
-  return `<button class="button ${style}" data-action="${action}" ${extra}>${label}</button>`;
+  return `<button class="button ${style}" data-action="${action}" ${extra}>${ui(label)}</button>`;
 }
 function empty(title, text, action = '') {
-  return `<section class="empty-state">${icon('layers')}<h2>${title}</h2><p>${text}</p>${action}</section>`;
+  return `<section class="empty-state">${icon('layers')}<h2>${ui(title)}</h2><p>${ui(text)}</p>${action}</section>`;
 }
 function meter(value) {
-  return `<div class="meter" role="meter" aria-label="진척률" aria-valuenow="${Math.round(value * 100)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${value * 100}%"></span></div>`;
+  return localizedMarkup`<div class="meter" role="meter" aria-label="진척률" aria-valuenow="${Math.round(value * 100)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${value * 100}%"></span></div>`;
 }
 function filtered(project) {
   return project.tasks.filter(
@@ -138,8 +146,16 @@ function filtered(project) {
       (!owner || task.owner === owner),
   );
 }
+function languageControl() {
+  const preference = languagePreference();
+  return `<label class="field language-control"><span>${ui('표시 언어')}</span><select id="languageSelect">
+    <option value="system" ${preference === 'system' ? 'selected' : ''}>${ui('시스템 기본값')}</option>
+    <option value="ko" ${preference === 'ko' ? 'selected' : ''}>한국어</option>
+    <option value="en" ${preference === 'en' ? 'selected' : ''}>English</option>
+  </select></label>`;
+}
 function projectList() {
-  return `<section class="page-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h1>나의 프로젝트</h1><p>데스크톱과 같은 프로젝트를 이 기기에서 이어서 관리하세요.</p></div></section>
+  return localizedMarkup`<section class="page-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h1>나의 프로젝트</h1><p>데스크톱과 같은 프로젝트를 이 기기에서 이어서 관리하세요.</p></div></section>
     <div class="project-actions">${button('＋ 새 프로젝트', 'new', 'primary')}${button(icon('upload') + ' 가져오기', 'import')}</div>
     ${
       records.length
@@ -148,9 +164,17 @@ function projectList() {
               try {
                 const p = normalizeProject(entry.project),
                   s = summary(p, today());
-                return `<button class="project-card" data-action="open" data-index="${index}"><span class="project-monogram">${esc(p.name.slice(0, 1))}</span><span class="project-card-body"><strong>${esc(p.name)}</strong><small>업무 ${p.tasks.length}개 · 참여인력 ${p.members.length}명</small>${meter(s.progress)}<span class="project-card-foot"><span>진척률 ${pct(s.progress)}</span><span>${s.overdue ? `지연 ${s.overdue}건` : '기기에 저장됨'}</span></span></span>${icon('arrow')}</button>`;
+                const counts =
+                  getLanguage() === 'en'
+                    ? `Tasks ${p.tasks.length} · People ${p.members.length}`
+                    : `업무 ${p.tasks.length}개 · 참여인력 ${p.members.length}명`;
+                const overdue =
+                  getLanguage() === 'en' ? `Overdue ${s.overdue}` : `지연 ${s.overdue}건`;
+                return localizedMarkup`<button class="project-card" data-action="open" data-index="${index}"><span class="project-monogram">${esc(p.name.slice(0, 1))}</span><span class="project-card-body"><strong>${esc(p.name)}</strong><small>${counts}</small>${meter(s.progress)}<span class="project-card-foot"><span>진척률 ${pct(s.progress)}</span><span>${s.overdue ? overdue : ui('기기에 저장됨')}</span></span></span>${icon('arrow')}</button>`;
               } catch {
-                return '<article class="settings-card"><h2>읽을 수 없는 프로젝트</h2><p>저장된 원본은 보존했습니다. 백업 파일을 가져와 복구해 주세요.</p></article>';
+                return ui(
+                  '<article class="settings-card"><h2>읽을 수 없는 프로젝트</h2><p>저장된 원본은 보존했습니다. 백업 파일을 가져와 복구해 주세요.</p></article>',
+                );
               }
             })
             .join('')}</div>`
@@ -160,6 +184,7 @@ function projectList() {
           )
     }
     <aside class="storage-note">${icon('check')}<div><strong>기기에 저장되는 프로젝트</strong><p>변경 내용은 이 기기에 자동 저장됩니다. 프로젝트 파일을 내보내 웹이나 데스크톱에서 이어서 사용할 수 있습니다.</p></div></aside>
+    ${languageControl()}
     <p class="privacy-note">${button('개인정보처리방침', 'privacy', 'ghost')}</p>`;
 }
 function overview(p) {
@@ -195,7 +220,11 @@ function tasks(p, daily) {
   );
 }
 function filters(p, daily) {
-  return `<div class="desktop-controls workspace-filters"><label class="search-control"><span>업무 검색</span><input id="search" type="search" placeholder="업무 검색" aria-label="업무 검색" value="${esc(query)}"></label><label><span>담당자</span><select id="owner" aria-label="담당자 필터"><option value="">전체 담당자</option>${p.members.map((m) => `<option value="${esc(m.id)}" ${owner === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>${projectTools.dateControl()}${daily ? `<label class="switch-label"><input id="onlyOpen" type="checkbox" ${onlyOpen ? 'checked' : ''}>할 일만</label>` : ''}<div class="filter-status"><span>검색 결과 ${filtered(p).length} / 전체 ${p.tasks.length}</span>${query || owner ? button('필터 초기화', 'clear-filters', 'small ghost') : ''}</div></div>`;
+  const resultCount =
+    getLanguage() === 'en'
+      ? `Results ${filtered(p).length} / ${p.tasks.length}`
+      : `검색 결과 ${filtered(p).length} / 전체 ${p.tasks.length}`;
+  return localizedMarkup`<div class="desktop-controls workspace-filters"><label class="search-control"><span>업무 검색</span><input id="search" type="search" placeholder="업무 검색" aria-label="업무 검색" value="${esc(query)}"></label><label><span>담당자</span><select id="owner" aria-label="담당자 필터"><option value="">전체 담당자</option>${p.members.map((m) => `<option value="${esc(m.id)}" ${owner === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>${projectTools.dateControl()}${daily ? localizedMarkup`<label class="switch-label"><input id="onlyOpen" type="checkbox" ${onlyOpen ? 'checked' : ''}>할 일만</label>` : ''}<div class="filter-status"><span>${resultCount}</span>${query || owner ? button('필터 초기화', 'clear-filters', 'small ghost') : ''}</div></div>`;
 }
 function people(p) {
   return peopleView(p, summary(p, projectTools.at), projectTools.at, {
@@ -206,11 +235,12 @@ function reports() {
   return projectTools.reports();
 }
 function more(p) {
-  return `<section class="settings-card"><h2>프로젝트</h2><p>${esc(p.description || '이 프로젝트의 일정과 참여인력을 관리하세요.')}</p>${button('프로젝트 설정', 'settings')}
+  return localizedMarkup`<section class="settings-card"><h2>프로젝트</h2><p>${esc(p.description || ui('이 프로젝트의 일정과 참여인력을 관리하세요.'))}</p>${button('프로젝트 설정', 'settings')}
     <div class="history-actions">${button('↶ 실행 취소', 'undo', '', undo.length ? '' : 'disabled')}${button('↷ 다시 실행', 'redo', '', redo.length ? '' : 'disabled')}</div></section>
 
     <section class="settings-card"><h2>파일 가져오기 · 내보내기</h2><p>프로젝트 파일은 웹과 데스크톱에서도 가져올 수 있습니다.</p><div class="stack-actions">${button(icon('download') + ' 프로젝트 내보내기', 'export')}${button(icon('upload') + ' 프로젝트 가져오기', 'import')}</div></section>
     <section class="settings-card"><h2>업무 기준 시간대</h2><p>${esc(getBusinessTimeZone())} 기준으로 오늘과 완료일을 계산합니다.</p>${button('시간대 변경', 'timezone')}</section>
+    <section class="settings-card">${languageControl()}</section>
     <p class="privacy-note">PM Canvas ${esc(version)} · 기기에 자동 저장<br>계정이나 서버 연결 없이 동작합니다. 앱을 삭제하면 기기의 프로젝트도 삭제될 수 있으므로 파일을 내보내 보관하세요.</p>
     <p class="privacy-note">${button('개인정보처리방침', 'privacy', 'ghost')}</p>
     <div class="delete-project">${button('이 프로젝트 삭제', 'delete-project', 'danger ghost')}</div>`;
@@ -220,10 +250,10 @@ function render() {
   const active = Boolean(p && view !== 'projects');
   document.title = active ? p.name + ' · ' + titles[view] + ' — PM Canvas' : 'PM Canvas';
   document.body.classList.toggle('in-project', active);
-  $('#activeProjectName').textContent = active ? p.name : '프로젝트 관리';
+  $('#activeProjectName').textContent = active ? p.name : ui('프로젝트 관리');
   $('#projectListLink').setAttribute(
     'aria-label',
-    active ? '프로젝트 목록 · ' + p.name : '프로젝트 목록',
+    active ? ui('프로젝트 목록') + ' · ' + p.name : ui('프로젝트 목록'),
   );
   $('#openWorkspaceMenu').hidden = !active;
   $('#workspaceFiles').hidden = !active;
@@ -232,10 +262,10 @@ function render() {
     ? projectNavigation('mobile')
         .map(
           (group) =>
-            `<section class="navigation-group"><h2>${esc(group.title)}</h2>${group.views
+            `<section class="navigation-group"><h2>${esc(ui(group.title))}</h2>${group.views
               .map(
                 (id) =>
-                  `<a href="#${id}/${esc(p.id)}" data-view="${id}" ${id === view ? 'aria-current="page"' : ''}>${icon(PROJECT_SCREENS[id].icon)}<span>${esc(PROJECT_SCREENS[id].title)}</span></a>`,
+                  `<a href="#${id}/${esc(p.id)}" data-view="${id}" ${id === view ? 'aria-current="page"' : ''}>${icon(PROJECT_SCREENS[id].icon)}<span>${esc(titles[id])}</span></a>`,
               )
               .join('')}</section>`,
         )
@@ -528,9 +558,9 @@ $('#editorForm').addEventListener('submit', (event) => {
   });
 });
 async function confirmAction(message, title = '삭제할까요?', label = '삭제') {
-  $('#confirmText').textContent = message;
-  $('#confirmTitle').textContent = title;
-  $('#confirmAccept').textContent = label;
+  $('#confirmText').textContent = ui(message);
+  $('#confirmTitle').textContent = ui(title);
+  $('#confirmAccept').textContent = ui(label);
   $('#confirmation').returnValue = 'cancel';
   $('#confirmation').showModal();
   return new Promise((resolve) =>
@@ -598,7 +628,7 @@ document.addEventListener('click', (event) => {
   const action = target.dataset.action;
   $('#workspaceFiles').open = false;
   if (action === 'privacy') {
-    $('#privacyBody').innerHTML = privacyContent;
+    $('#privacyBody').innerHTML = ui(privacyContent);
     $('#privacyDialog').showModal();
     return;
   }
@@ -627,9 +657,9 @@ document.addEventListener('click', (event) => {
   if (action === 'timezone') {
     returnFocus = target;
     editing = { type: 'timezone' };
-    $('#editorTitle').textContent = '업무 기준 시간대';
+    $('#editorTitle').textContent = ui('업무 기준 시간대');
     $('#editorBody').innerHTML =
-      `<label class="field">IANA Time Zone<input name="timeZone" value="${esc(getBusinessTimeZone())}" required maxlength="100" placeholder="Asia/Seoul"></label><p class="form-hint">예: Asia/Seoul, America/New_York, UTC. 저장된 일정은 바뀌지 않습니다.</p>`;
+      localizedMarkup`<label class="field">IANA Time Zone<input name="timeZone" value="${esc(getBusinessTimeZone())}" required maxlength="100" placeholder="Asia/Seoul"></label><p class="form-hint">예: Asia/Seoul, America/New_York, UTC. 저장된 일정은 바뀌지 않습니다.</p>`;
     $('#formError').textContent = '';
     $('#deleteItem').hidden = true;
     $('#editor').showModal();
@@ -684,6 +714,21 @@ document.addEventListener('input', (event) => {
 });
 document.addEventListener('change', (event) => {
   const element = event.target;
+  if (element.id === 'languageSelect') {
+    if (busy || editing || projectTools.dirty() || projectTools.pending()) {
+      element.value = languagePreference();
+      toast('언어를 바꾸기 전에 변경사항을 저장하거나 취소해 주세요.');
+      return;
+    }
+    try {
+      saveLanguagePreference(element.value);
+      location.reload();
+    } catch {
+      element.value = languagePreference();
+      toast('언어 설정을 저장하지 못했습니다. 브라우저 저장소 설정을 확인해 주세요.');
+    }
+    return;
+  }
   if (element.id === 'owner') {
     owner = element.value;
     refreshFilteredScreen();

@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { ui } from '../../shared/browser/i18n.js';
 
 export async function shareFile(name, text, type = 'application/json') {
   const extension = name.match(/\.[a-z0-9]{1,12}$/i)?.[0] || '';
@@ -22,7 +23,7 @@ export async function shareFile(name, text, type = 'application/json') {
       ...(binary ? {} : { encoding: Encoding.UTF8 }),
       recursive: true,
     });
-    await Share.share({ title: filename, dialogTitle: '프로젝트 내보내기', files: [uri] });
+    await Share.share({ title: filename, dialogTitle: ui('프로젝트 내보내기'), files: [uri] });
     return;
   }
   const url = URL.createObjectURL(new Blob([text], { type }));

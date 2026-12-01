@@ -1,5 +1,7 @@
 # PM Canvas iOS 심사 준비
 
+[English](README.en.md)
+
 앱은 **app.toolmoa.pmcanvas / Apple ID 6829387538**입니다. 이 문서는 iOS 심사 준비 자료입니다. iPhone·iPad의 **0.1.0 (20.1)** 빌드와 심사 메모는 기존 확인 기록을 기준으로 하며, 실물 기기 정보·QA 결과·영상 링크는 `[PENDING]`입니다.
 
 데스크톱은 [현재 1.9.0 매뉴얼](../manuals/desktop/1.9.0/README.ko.md)과 [Mac App Store 절차](../../desktop/MAC-APP-STORE.md)를 사용합니다.
@@ -7,8 +9,8 @@
 ## 사용할 자료
 
 - [기기별 설치·촬영 순서](recording-guide.ko.md)
-- [iOS 영문 심사 메모](ios-review-notes.txt)
-- [iOS TestFlight 테스트 내용](testflight-what-to-test-ios.txt)
+- [iOS 심사 메모](ios-review-notes.ko.txt) · [English](ios-review-notes.txt)
+- [iOS TestFlight 테스트 내용](testflight-what-to-test-ios.txt) · [English](testflight-what-to-test-ios.en.txt)
 - [실물 기기 결과표](physical-device-results.csv): 실제로 확인하기 전에는 `NOT_TESTED`를 유지합니다.
 
 ## 촬영 후 제출 전
