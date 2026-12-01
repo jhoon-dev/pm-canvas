@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 미출시 / Unreleased
+
+- 기기의 선호 언어에 맞춰 한국어 또는 영어로 표시합니다. 프로젝트 목록과 설정에서 언어를 선택할 수 있고, 개인정보 안내와 Excel·CSV 출력에도 적용합니다.
+- The app follows the device's preferred Korean or English language. Choose a language in the project list or settings. The same choice applies to privacy information and Excel and CSV exports.
+
 ## 0.3.6
 
 - 아이콘의 바깥 박스를 제거하고 안쪽 캔버스와 P·일정 막대를 아이콘 전체에 표시합니다.

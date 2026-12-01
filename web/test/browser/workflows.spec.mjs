@@ -902,6 +902,8 @@ test('같은 탭에서 변환한 구형 초안은 새로고침 후 복구·저�
 
 test('영어 UI·언어 유지·사용자 데이터 보존·미저장 언어 전환 차단', async ({ page }) => {
   await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await expect(page.locator('#loginForm .language-select')).toHaveValue('system');
   await page.locator('#loginForm .language-select').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#registerButton')).toHaveText('New here? Register');
@@ -925,6 +927,8 @@ test('영어 UI·언어 유지·사용자 데이터 보존·미저장 언어 전
   await expect(page.locator('.wbs-state')).toHaveText('Saved');
   await page.locator('.top-actions .language-select').selectOption('ko');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await page.locator('.top-actions .language-select').selectOption('system');
+  await expect(page.locator('.top-actions .language-select')).toHaveValue('system');
 });
 
 test('390px 모바일 내 업무: 넘침 없음·터치 영역·키보드 탐색·완료 체크', async ({ page }) => {

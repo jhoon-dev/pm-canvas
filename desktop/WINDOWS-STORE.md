@@ -1,5 +1,7 @@
 # Windows Microsoft Store 배포 — MSIX
 
+[English](WINDOWS-STORE.en.md)
+
 Windows의 유일한 공개 배포 경로는 **MSIX → Partner Center → Microsoft Store**입니다. Mac은 Developer ID 서명·공증 후 GitHub Release를 사용합니다. Store는 제출된 MSIX를 심사한 뒤 서명을 제공하므로 Store 배포를 위해 Windows 코드 서명 인증서를 따로 구매할 필요가 없습니다. CI가 만드는 제출 파일은 아직 Store 서명이 없는 파일이며 사용자에게 직접 설치용으로 배포하지 않습니다. [Microsoft 배포 안내](https://learn.microsoft.com/en-us/windows/apps/publish/get-started)
 
 ## 1.9.1 재제출 대상 — 2026-11-09

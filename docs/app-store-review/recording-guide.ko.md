@@ -1,5 +1,7 @@
 # PM Canvas 새 ID 심사 영상·테스트 안내
 
+[English](recording-guide.en.md)
+
 준비일: 2026-11-02 (한국 시간). Bundle ID **app.toolmoa.pmcanvas**, Apple ID **6829387538**. 이전 iOS 앱의 Guideline 2.1 요청을 반영한 안내입니다. 실제 테스트 결과·영상은 아직 대기 중입니다.
 
 ## 설치할 TestFlight 빌드

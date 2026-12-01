@@ -18,7 +18,7 @@ npm run setup -- --email admin@example.com
 npm run service:up
 ```
 
-The default URL is http://localhost:3000/pmcanvas/. The initial password is generated in the private `.env` file. The first administrator sign-in requires MFA enrollment. Use HTTPS and configure trusted reverse proxies for public deployments. See [deployment instructions](docs/DEPLOYMENT.md).
+The default URL is http://localhost:3000/pmcanvas/. The initial password is generated in the private `.env` file. The first administrator sign-in requires MFA enrollment. Use HTTPS and configure trusted reverse proxies for public deployments. See [deployment instructions](docs/DEPLOYMENT.en.md).
 
 ## Daily use
 

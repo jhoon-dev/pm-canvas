@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 미출시 / Unreleased
+
+- 한국어와 영어 중 브라우저의 선호 언어를 기본으로 사용합니다. 지원되는 선호 언어가 없으면 영어를 표시합니다. 로그인과 워크스페이스에서 언어를 직접 선택하거나 시스템 기본값으로 돌아갈 수 있습니다.
+- The interface follows the browser's preferred Korean or English language and falls back to English. The sign-in and workspace menus offer both languages and a System default option.
+
 ## 0.22.3
 
 - 아이콘의 바깥 박스를 제거하고 안쪽 캔버스와 P·일정 막대를 아이콘 전체에 표시합니다.

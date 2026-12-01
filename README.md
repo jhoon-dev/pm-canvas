@@ -12,6 +12,8 @@ WBS·간트·인력 투입·주간보고를 연결하며 Excel과 프로젝트 �
 
 [버전별 사용 매뉴얼](docs/manuals/README.md)
 
+[배포 안내 및 GitHub Releases](docs/deployment/README.md#한국어)
+
 개발자 **jhoon-dev** · [문의 및 버그 신고](https://github.com/jhoon-dev/pm-canvas/issues) · [개인정보 및 법적 안내](https://jhoon-dev.github.io/pm-canvas/) · [MIT 라이선스](LICENSE)
 
 프로젝트 관리 기능은 세 환경에서 공통으로 제공합니다. 진척 그래프·WBS와 기준 계획·일정 점검·마일스톤·참여인력과 투입 계획·이슈/리스크·주간보고·Excel/CSV·프로젝트 파일은 공통 모델과 계산을 사용합니다. 화면 배치는 플랫폼에 맞추고 로그인·팀 공유·서버 관리 기능은 웹에서 제공합니다.

@@ -3,6 +3,7 @@ import { Buffer } from 'buffer';
 import { DOMParser } from '@xmldom/xmldom';
 import { parseWorkbook } from '../../shared/node/excel-import.mjs';
 import { buildWorkbook, buildTemplate, buildCompletionWorkbook } from '../../shared/node/excel.mjs';
+import { getLanguage, ui } from '../../shared/browser/i18n.js';
 import { browserZip } from './excel-zip.js';
 import { shareFile } from './platform.js';
 export async function readExcel(file) {
@@ -20,16 +21,17 @@ export async function exportExcel(
   project,
   { at, kind = 'wbs', from, to, owner = '', ids, draft = false } = {},
 ) {
+  const language = getLanguage();
   const bytes =
     kind === 'template'
-      ? await buildTemplate(ExcelJS, project)
+      ? await buildTemplate(ExcelJS, project, { language })
       : kind === 'completion'
-        ? await buildCompletionWorkbook(ExcelJS, project, { from, to, owner })
-        : await buildWorkbook(ExcelJS, project, at, ids, { draft });
+        ? await buildCompletionWorkbook(ExcelJS, project, { from, to, owner, language })
+        : await buildWorkbook(ExcelJS, project, at, ids, { draft, language });
   await shareFile(
     project.name +
       '-' +
-      (kind === 'template' ? '입력양식' : kind === 'completion' ? '완료기록' : '업무현황') +
+      ui(kind === 'template' ? '입력양식' : kind === 'completion' ? '완료기록' : '업무현황') +
       '.xlsx',
     bytes,
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

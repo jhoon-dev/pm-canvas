@@ -1,0 +1,13 @@
+PM Canvas internal TestFlight checklist for iPhone and iPad
+
+Test the installed build on a physical device. If you are migrating from the previous app record, export project files from the old build before switching.
+
+1. Create a project and add Alex as a participant.
+2. Create two tasks with equal effort. Edit the assignee and schedule, then check the keyboard, scrolling, Save, and Cancel.
+3. Complete one task and confirm 50% progress. Reverse the completion, then restore it.
+4. Quit and relaunch the app. Confirm the project and completion remain available.
+5. Export the project and a CSV report using Save to Files. Import the project and confirm it opens as a separate copy.
+6. Verify offline editing, background return, unsaved-input protection, and the in-app privacy policy.
+7. Check that Korean and English can be selected and that System default follows the device language preferences.
+
+Record the device model, OS version, build, test date, and any failures. Start a review recording from the home screen so the video includes app launch.

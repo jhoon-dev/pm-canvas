@@ -1,5 +1,7 @@
 # PM Canvas 1.10.0 — Windows·macOS
 
+[English](README.en.md)
+
 [버전별 사용 매뉴얼 및 데이터 보존 안내](../docs/manuals/desktop/1.9.1/README.ko.md)
 Developer **jhoon-dev** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../docs/product-identity.md)을 따릅니다.
 

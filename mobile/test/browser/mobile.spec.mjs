@@ -37,6 +37,45 @@ async function noOverflow(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 }
 
+test('uses a supported device language, persists a choice and returns to the system default', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['ja-JP', 'ko-KR', 'en-GB'] });
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  const language = page.locator('#languageSelect');
+  await expect(language).toHaveValue('system');
+  await language.selectOption('en');
+  await expect(page.getByRole('heading', { name: 'My projects' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.getByRole('button', { name: 'Privacy policy', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Information stored on this device' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Close privacy policy' }).click();
+  await page.getByRole('button', { name: '＋ New project' }).click();
+  await page.getByLabel('Project name', { exact: true }).fill('프로젝트 저장');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator('#activeProjectName')).toHaveText('프로젝트 저장');
+  await page.locator('#projectListLink').click();
+  await expect(language).toHaveValue('en');
+  await language.selectOption('system');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await expect(page.getByRole('heading', { name: '나의 프로젝트' })).toBeVisible();
+  await expect(page.getByText('프로젝트 저장', { exact: true })).toBeVisible();
+});
+
+test('uses English when the device languages are unsupported', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['fr-CA', 'ja-JP'] });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'My projects' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
 test('create, edit, check, reopen offline, undo and export a project on a phone', async ({
   page,
 }, testInfo) => {

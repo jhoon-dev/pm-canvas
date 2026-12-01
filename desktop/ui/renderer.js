@@ -12,7 +12,17 @@ import { createAiUI } from './ai-ui.js';
 import { taskView, summaryIds, taskLeaves, predecessorIds } from './shared/task-model.js';
 import { today, validDate, summary, progress, addDays } from './shared/engine.js';
 import { escapeHtml as esc } from './shared/html.js';
-import { getLanguage, ui, localizeStatic, locale } from './shared/i18n.js';
+import {
+  browserLanguage,
+  configuredLanguage,
+  getLanguage,
+  languagePreference,
+  locale,
+  localizeStatic,
+  saveLanguagePreference,
+  setLanguage,
+  ui,
+} from './shared/i18n.js';
 import { setKoreanHolidayUpdates } from './shared/korean-holidays.js';
 import { createHolidayUI } from './holiday-ui.js';
 import { ReportClock } from './shared/report-clock.js';
@@ -55,6 +65,8 @@ api.onDialog?.(async (request) => {
 });
 await api.dialogsReady?.();
 const appSettings = (await api.settings?.()) || {};
+const systemLanguage = appSettings.systemLanguage || browserLanguage();
+setLanguage(configuredLanguage(systemLanguage));
 const applicationInfo = (await api.info?.()) || {
   displayName: 'PM Canvas',
   version: '—',
@@ -1466,11 +1478,11 @@ holidayUI = createHolidayUI({
   },
 });
 holidayUI.accept(initialHolidayState);
-$('#languageSelect').value = getLanguage();
+$('#languageSelect').value = languagePreference();
 $('#languageSelect').onchange = async (event) => {
   const next = event.target.value;
   if ($('#timeZoneInput').value !== getBusinessTimeZone()) {
-    event.target.value = getLanguage();
+    event.target.value = languagePreference();
     toast(ui('시간대 변경을 먼저 적용하거나 취소해 주세요.'));
     return;
   }
@@ -1483,17 +1495,17 @@ $('#languageSelect').onchange = async (event) => {
     managementUi.pending() ||
     updateUI.pending()
   ) {
-    event.target.value = getLanguage();
+    event.target.value = languagePreference();
     toast(ui('언어를 바꾸기 전에 변경사항을 저장하거나 취소해 주세요.'));
     return;
   }
   try {
     setBusy(true);
-    await api.setLanguage?.(next);
-    localStorage.setItem('pmcanvas.language', next);
+    await api.setLanguage?.(next === 'system' ? systemLanguage : next);
+    saveLanguagePreference(next);
     location.reload();
   } catch (error) {
-    event.target.value = getLanguage();
+    event.target.value = languagePreference();
     toast(error.message);
   } finally {
     setBusy(false);

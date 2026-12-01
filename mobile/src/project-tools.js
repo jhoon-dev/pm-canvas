@@ -16,6 +16,7 @@ import {
   csvText,
 } from '../../shared/browser/reports.js';
 import { escapeHtml as esc } from '../../shared/browser/html.js';
+import { getLanguage, locale, localizedMarkup, ui } from '../../shared/browser/i18n.js';
 import { uid } from './id.mjs';
 import { shareFile } from './platform.js';
 
@@ -62,7 +63,11 @@ export class ProjectTools {
         options.render();
       },
       exportReport: (report) =>
-        shareFile('주간보고-' + report.to + '.html', weeklyHtml(report), 'text/html;charset=utf-8'),
+        shareFile(
+          ui('주간보고') + '-' + report.to + '.html',
+          weeklyHtml(report),
+          'text/html;charset=utf-8',
+        ),
       savedMessage: '변경사항을 기기에 저장했습니다.',
       publishedMessage: '주간보고를 발행하고 기기에 저장했습니다.',
     });
@@ -112,10 +117,10 @@ export class ProjectTools {
       this.range.owner = '';
   }
   dateControl() {
-    return `<label class="report-date"><span>보고 기준일</span><input id="projectReportDate" aria-label="보고 기준일" type="date" max="${esc(today())}" value="${esc(this.at)}"></label>`;
+    return localizedMarkup`<label class="report-date"><span>보고 기준일</span><input id="projectReportDate" aria-label="보고 기준일" type="date" max="${esc(today())}" value="${esc(this.at)}"></label>`;
   }
   controls(view) {
-    return `<div class="desktop-controls date-only">${this.dateControl()}<span class="date-caption">${esc(view && this.at === today() ? '오늘' : '과거 조회')} · ${esc(getBusinessTimeZone())} · 저장됨</span></div>`;
+    return localizedMarkup`<div class="desktop-controls date-only">${this.dateControl()}<span class="date-caption">${ui(view && this.at === today() ? '오늘' : '과거 조회')} · ${esc(getBusinessTimeZone())} · 저장됨</span></div>`;
   }
   visuals(project) {
     return dashboardVisuals(project, summary(project, this.at), this.at);
@@ -157,18 +162,20 @@ export class ProjectTools {
       cancel.type = 'button';
       cancel.className = 'button';
       cancel.dataset.pmReset = '';
-      cancel.textContent = '입력 취소';
+      cancel.textContent = ui('입력 취소');
       submit.before(actions);
       actions.append(submit, cancel);
     }
     const staffing = host?.querySelector('[data-pm-form="staffing"]');
     if (staffing && !this.options.project().members.length)
-      staffing.innerHTML =
-        '<p>투입 기간을 등록하려면 참여인력을 먼저 추가해 주세요.</p><button type="button" class="button primary" data-action="add-member">참여인력 추가</button>';
+      staffing.innerHTML = ui(
+        '<p>투입 기간을 등록하려면 참여인력을 먼저 추가해 주세요.</p><button type="button" class="button primary" data-action="add-member">참여인력 추가</button>',
+      );
   }
   formatTables(host) {
     // Keep every desktop field and action in the DOM. On phones the same row
     // becomes a labeled record, so actions never disappear beyond the viewport.
+    const titleHeadings = ['제목', '마일스톤명', '기간', '인력'].map((label) => ui(label));
     for (const table of host.querySelectorAll('table')) {
       const headings = [...table.querySelectorAll('thead th')].map((cell) =>
         cell.textContent.trim(),
@@ -178,15 +185,12 @@ export class ProjectTools {
       for (const row of table.querySelectorAll('tbody tr')) {
         [...row.cells].forEach((cell, index) => {
           cell.dataset.label = headings[index] || '';
-          cell.classList.toggle(
-            'mobile-record-title',
-            ['제목', '마일스톤명', '기간', '인력'].includes(headings[index]),
-          );
+          cell.classList.toggle('mobile-record-title', titleHeadings.includes(headings[index]));
           cell.classList.toggle('mobile-record-actions', Boolean(cell.querySelector('button')));
           if (/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(cell.textContent.trim())) {
             const date = new Date(cell.textContent.trim());
             if (Number.isFinite(date.getTime()))
-              cell.textContent = new Intl.DateTimeFormat('ko-KR', {
+              cell.textContent = new Intl.DateTimeFormat(locale(), {
                 dateStyle: 'medium',
                 timeStyle: 'short',
                 timeZone: getBusinessTimeZone(),
@@ -202,11 +206,17 @@ export class ProjectTools {
   reports() {
     const p = this.options.project(),
       completed = this.records();
-    return `<section class="settings-card panel"><h2>업무 현황</h2><p>보고 기준일의 업무 일정과 진척률을 저장합니다.</p><p class="report-count">기준일 ${esc(this.at)} · 업무 ${p.tasks.length}개</p><div class="stack-actions"><button class="button" data-action="csv">업무 보고서 CSV</button><button class="button" data-project-tool="excel">업무 보고서 Excel</button><button class="button" data-project-tool="template">Excel 입력 양식</button><button class="button" data-project-tool="import-excel">Excel 가져오기</button></div></section>
-    <section class="settings-card panel"><h2>완료 기록</h2><div class="report-range"><label class="field">시작일<input id="toolReportFrom" aria-label="조회 시작일" type="date" value="${esc(this.range.from)}" max="${esc(this.at)}"></label><label class="field">종료일<input id="toolReportTo" aria-label="조회 종료일" type="date" value="${esc(this.range.to)}" max="${esc(this.at)}"></label><label class="field">담당자<select id="toolReportOwner" aria-label="조회 담당자"><option value="">전체 담당자</option>${p.members.map((member) => `<option value="${esc(member.id)}" ${this.range.owner === member.id ? 'selected' : ''}>${esc(member.name)}</option>`).join('')}</select></label><button type="button" class="button" data-project-tool="all-records">전체 기록</button></div><p class="report-count">조회 기간의 완료 작업 ${completed.length}건</p>
+    const taskCount =
+      getLanguage() === 'en' ? `Tasks ${p.tasks.length}` : `업무 ${p.tasks.length}개`;
+    const completedCount =
+      getLanguage() === 'en'
+        ? `Completed items in this period: ${completed.length}`
+        : `조회 기간의 완료 작업 ${completed.length}건`;
+    return localizedMarkup`<section class="settings-card panel"><h2>업무 현황</h2><p>보고 기준일의 업무 일정과 진척률을 저장합니다.</p><p class="report-count">기준일 ${esc(this.at)} · ${taskCount}</p><div class="stack-actions"><button class="button" data-action="csv">업무 보고서 CSV</button><button class="button" data-project-tool="excel">업무 보고서 Excel</button><button class="button" data-project-tool="template">Excel 입력 양식</button><button class="button" data-project-tool="import-excel">Excel 가져오기</button></div></section>
+    <section class="settings-card panel"><h2>완료 기록</h2><div class="report-range"><label class="field">시작일<input id="toolReportFrom" aria-label="조회 시작일" type="date" value="${esc(this.range.from)}" max="${esc(this.at)}"></label><label class="field">종료일<input id="toolReportTo" aria-label="조회 종료일" type="date" value="${esc(this.range.to)}" max="${esc(this.at)}"></label><label class="field">담당자<select id="toolReportOwner" aria-label="조회 담당자"><option value="">전체 담당자</option>${p.members.map((member) => `<option value="${esc(member.id)}" ${this.range.owner === member.id ? 'selected' : ''}>${esc(member.name)}</option>`).join('')}</select></label><button type="button" class="button" data-project-tool="all-records">전체 기록</button></div><p class="report-count">${completedCount}</p>
     ${
       completed.length
-        ? `<ul class="completion-records">${completed
+        ? localizedMarkup`<ul class="completion-records">${completed
             .slice(0, 20)
             .map(
               (entry) =>
@@ -214,8 +224,8 @@ export class ProjectTools {
             )
             .join(
               '',
-            )}</ul>${completed.length > 20 ? '<p>최근 20건을 표시합니다. 파일에는 전체 조회 결과가 포함됩니다.</p>' : ''}<div class="stack-actions"><button class="button" data-action="completion-csv">완료 기록 CSV</button><button class="button" data-project-tool="completion-excel">완료 기록 Excel</button></div>`
-        : '<p class="muted">선택한 기간과 담당자의 완료 기록이 없습니다.</p>'
+            )}</ul>${completed.length > 20 ? ui('<p>최근 20건을 표시합니다. 파일에는 전체 조회 결과가 포함됩니다.</p>') : ''}<div class="stack-actions"><button class="button" data-action="completion-csv">완료 기록 CSV</button><button class="button" data-project-tool="completion-excel">완료 기록 Excel</button></div>`
+        : ui('<p class="muted">선택한 기간과 담당자의 완료 기록이 없습니다.</p>')
     }</section>`;
   }
   async excel(kind = 'wbs') {
@@ -254,7 +264,7 @@ export class ProjectTools {
           this.view === 'planning' ? this.wbs.visible({ includeCollapsed: true }) : project.tasks,
         );
     await shareFile(
-      project.name + '-' + (completion ? '완료기록' : this.at) + '.csv',
+      project.name + '-' + (completion ? ui('완료기록') : this.at) + '.csv',
       csvText(rows),
       'text/csv;charset=utf-8',
     );

@@ -1,15 +1,34 @@
 import english from './locales/en.js';
 const preferenceKey = 'pmcanvas.language';
 export const supportedLanguages = ['ko', 'en'];
-function initialLanguage() {
-  if (typeof window === 'undefined') return 'ko';
+export function preferredLanguage(languages = []) {
+  for (const tag of languages) {
+    const primary = tag.toLowerCase().split('-')[0];
+    if (supportedLanguages.includes(primary)) return primary;
+  }
+  return 'en';
+}
+export function browserLanguage() {
+  const { languages, language } = window.navigator || {};
+  return preferredLanguage(languages?.length ? languages : language ? [language] : []);
+}
+export function languagePreference() {
   try {
     const saved = window.localStorage.getItem(preferenceKey);
     if (supportedLanguages.includes(saved)) return saved;
   } catch {}
-  return window.navigator?.language?.startsWith('en') ? 'en' : 'ko';
+  return 'system';
 }
-let language = initialLanguage();
+export function saveLanguagePreference(value) {
+  if (value === 'system') window.localStorage.removeItem(preferenceKey);
+  else if (supportedLanguages.includes(value)) window.localStorage.setItem(preferenceKey, value);
+  else throw Error('Unsupported language.');
+}
+export function configuredLanguage(systemLanguage) {
+  const preference = languagePreference();
+  return preference === 'system' ? systemLanguage : preference;
+}
+let language = typeof window === 'undefined' ? 'ko' : configuredLanguage(browserLanguage());
 export const getLanguage = () => language;
 export const locale = () => (language === 'en' ? 'en-US' : 'ko-KR');
 export function setLanguage(value) {
@@ -38,6 +57,10 @@ export function ui(value, selectedLanguage = language) {
     .replace(/\u0001(\d+)\u0002/g, (_, i) => protectedValues[Number(i)]);
   return result;
 }
+// Translate authored parts of markup and leave interpolated values untouched.
+export function localizedMarkup(strings, ...values) {
+  return strings.reduce((html, part, index) => html + (values[index - 1] ?? '') + ui(part), '');
+}
 export function localizeStatic(root) {
   for (const node of root.querySelectorAll('*')) {
     if (node.closest('script,style,.language-control')) continue;
@@ -52,19 +75,19 @@ export function installLanguage({ canChange, toast }) {
   document.documentElement.lang = language;
   localizeStatic(document.documentElement);
   document.querySelectorAll('.language-select').forEach((select) => {
-    select.value = language;
+    select.value = languagePreference();
     select.onchange = () => {
       const next = select.value;
       if (!canChange()) {
-        select.value = language;
+        select.value = languagePreference();
         toast(ui('언어를 바꾸기 전에 변경사항을 저장하거나 취소해 주세요.'));
         return;
       }
       try {
-        window.localStorage.setItem(preferenceKey, next);
+        saveLanguagePreference(next);
         window.location.reload();
       } catch {
-        select.value = language;
+        select.value = languagePreference();
         toast(ui('언어 설정을 저장하지 못했습니다. 브라우저 저장소 설정을 확인해 주세요.'));
       }
     };

@@ -1,6 +1,129 @@
 import desktop from './desktop-en.js';
 // UI literals only. User-entered content never passes through this catalog.
 export default {
+  '삭제할까요?': 'Delete this item?',
+  되돌리기: 'Undo',
+  '할 일만': 'Open items only',
+  '변경사항을 버릴까요?': 'Discard changes?',
+  버리기: 'Discard',
+  '세부 작업은 200개까지 추가할 수 있습니다.': 'You can add up to 200 checklist items.',
+  '변경사항을 되돌렸습니다.': 'Changes undone.',
+  '변경사항을 다시 적용했습니다.': 'Changes reapplied.',
+  '완료를 기록했습니다.': 'Recorded completion.',
+  '완료를 취소했습니다.': 'Cleared completion.',
+  '다시 시도': 'Try again',
+  '저장이 끝난 뒤 이동해 주세요.': 'Wait for saving to finish before leaving.',
+  기간: 'Period',
+  'Excel 입력 양식': 'Excel input template',
+  '조회 담당자': 'Filter by assignee',
+  '전체 기록': 'All records',
+  '보고 기준일까지 조회할 수 있습니다.': 'The date range must end on or before the reporting date.',
+  지원: 'Support',
+  더보기: 'More',
+  '세부 작업을 찾을 수 없습니다.': 'Could not find the checklist item.',
+  '완료일은 오늘까지 선택할 수 있습니다.': 'Select a completion date on or before today.',
+  '시스템 기본값': 'System default',
+  '나의 프로젝트': 'My projects',
+  '데스크톱과 같은 프로젝트를 이 기기에서 이어서 관리하세요.':
+    'Manage your PM Canvas projects on this device.',
+  '읽을 수 없는 프로젝트': 'Could not open project',
+  '저장된 원본은 보존했습니다. 백업 파일을 가져와 복구해 주세요.':
+    'The stored original was preserved. Import a backup to recover the project.',
+  '첫 프로젝트를 시작하세요': 'Start your first project',
+  '업무와 일정을 등록하고, 완료한 작업을 바로 체크하세요. 인터넷 연결 없이 사용할 수 있습니다.':
+    'Add tasks and schedules, and check off completed work. You can work offline.',
+  '기기에 저장되는 프로젝트': 'Projects stored on this device',
+  '변경 내용은 이 기기에 자동 저장됩니다. 프로젝트 파일을 내보내 웹이나 데스크톱에서 이어서 사용할 수 있습니다.':
+    'Changes are saved on this device. Export the project file to continue on the web or desktop.',
+  '기기에 저장됨': 'Saved on device',
+  '기기에 자동 저장': 'Automatically saved on this device',
+  '검색 결과': 'Results',
+  '이 프로젝트의 일정과 참여인력을 관리하세요.': "Manage this project's schedule and team.",
+  '파일 가져오기 · 내보내기': 'Import and export files',
+  '프로젝트 파일은 웹과 데스크톱에서도 가져올 수 있습니다.':
+    'You can also import these project files on the web and desktop.',
+  '기준으로 오늘과 완료일을 계산합니다.': "is used to calculate today's date and completion dates.",
+  '계정이나 서버 연결 없이 동작합니다. 앱을 삭제하면 기기의 프로젝트도 삭제될 수 있으므로 파일을 내보내 보관하세요.':
+    'The app works offline without an account. Export project files before uninstalling to keep a copy.',
+  '이 프로젝트 삭제': 'Delete this project',
+  '프로젝트 파일과 설정': 'Project files and settings',
+  '프로젝트를 불러오고 있습니다…': 'Loading projects…',
+  '프로젝트 메뉴 열기': 'Open project menu',
+  '프로젝트 메뉴 닫기': 'Close project menu',
+  '개인정보처리방침 닫기': 'Close privacy policy',
+  '변경사항 확인': 'Review changes',
+  '작업하지 못했습니다. 다시 시도해 주세요.': 'The action failed. Please try again.',
+  '저장하지 않은 입력이 있습니다. 계속 작성하거나 변경사항을 버릴 수 있습니다.':
+    'You have unsaved changes. Keep editing or discard them.',
+  '시간대를 변경하지 못했습니다. 완료 기록이 새 시간대의 오늘보다 늦지 않은지, 기기에 설정을 저장할 수 있는지 확인해 주세요.':
+    'Could not change the time zone. Check that completion dates are not in the future in the new zone and that this device can save settings.',
+  '참여인력을 삭제하면 담당 업무가 미지정으로 바뀝니다.':
+    'Deleting this person leaves their assigned tasks unassigned.',
+  '업무와 세부 작업을 삭제합니다. 하위 업무는 유지하고 선행 연결은 해제합니다.':
+    'Delete this task and its checklist items. Child tasks are kept and predecessor links are removed.',
+  '삭제했습니다. 상단 파일 메뉴에서 실행 취소할 수 있습니다.':
+    'Deleted. You can undo this in the file menu.',
+  '예: Asia/Seoul, America/New_York, UTC. 저장된 일정은 바뀌지 않습니다.':
+    'Examples include Asia/Seoul, America/New_York, and UTC. Existing schedules stay the same.',
+  '이 기기에 저장된 프로젝트를 삭제합니다. 필요한 파일을 먼저 내보내 주세요.':
+    'This deletes the project on this device. Export any files you want to keep first.',
+  '프로젝트를 새 사본으로 가져왔습니다.': 'Imported the project as a new copy.',
+  '저장소를 열지 못했습니다': 'Could not open storage',
+  '기기의 저장 공간과 브라우저 설정을 확인한 뒤 다시 시도해 주세요.':
+    'Check device storage and browser settings, then try again.',
+  '웹에서 미확정 WBS 입력을 저장한 뒤 다시 내보내 주세요.':
+    'Save the pending WBS edits on the web and export the project again.',
+  '프로젝트는 8MB까지 저장할 수 있습니다.': 'Projects can be up to 8 MB.',
+  '8MB 이하의 프로젝트 파일을 선택해 주세요.': 'Select a project file no larger than 8 MB.',
+  'JSON 파일을 읽을 수 없습니다. 원본 파일을 확인해 주세요.':
+    'Could not read the JSON file. Check the original file.',
+  '지원하지 않는 PM Canvas 프로젝트 파일 버전입니다.':
+    'This PM Canvas project file version is unsupported.',
+  '프로젝트 파일은 8MB까지 내보낼 수 있습니다.': 'Project exports can be up to 8 MB.',
+  '삭제할 항목을 확인해 주세요.': 'Check which item you want to delete.',
+  '다른 창에서 변경되었습니다. 프로젝트 목록에서 다시 열어 주세요.':
+    'The project changed in another window. Reopen it from the project list.',
+  '다른 PM Canvas 창을 닫고 다시 열어 주세요.': 'Close other PM Canvas windows and reopen the app.',
+  '기기에 저장하지 못했습니다. 저장 공간을 확인해 주세요.':
+    'Could not save to this device. Check available storage.',
+  'WBS와 일정을 기기에 저장했습니다.': 'Saved the WBS and schedule on this device.',
+  '변경 취소 · 기기에서 다시 읽기': 'Discard changes and reload from device',
+  'WBS 변경사항을 버리고 기기에 저장된 업무를 읽을까요? 필요한 내용은 먼저 백업하세요.':
+    'Discard the WBS changes and reload the tasks saved on this device? Back up any changes you want to keep first.',
+  '프로젝트가 변경되었습니다. 초안을 백업하고 다시 열어 주세요.':
+    'The project has changed. Back up the draft and reopen the project.',
+  '변경사항을 기기에 저장했습니다.': 'Saved changes on this device.',
+  '주간보고를 발행하고 기기에 저장했습니다.':
+    'Published the weekly report and saved it on this device.',
+  '보고 기준일의 업무 일정과 진척률을 저장합니다.':
+    'Save the task schedule and progress as of the report date.',
+  '업무 보고서 CSV': 'Task report CSV',
+  '업무 보고서 Excel': 'Task report Excel',
+  '완료 기록 CSV': 'Completion records CSV',
+  '완료 기록 Excel': 'Completion records Excel',
+  '최근 20건을 표시합니다. 파일에는 전체 조회 결과가 포함됩니다.':
+    'Showing the 20 most recent entries. The export includes all matching records.',
+  'Excel 파일은 4MB 이하로 선택해 주세요.': 'Select an Excel file no larger than 4 MB.',
+  입력양식: 'Input template',
+  완료기록: 'Completion records',
+  업무현황: 'Task report',
+  '기기에 보관하는 정보': 'Information stored on this device',
+  'PM Canvas는 계정이나 서버 연결 없이 프로젝트·참여인력·업무·완료 기록을 관리합니다.':
+    'PM Canvas manages projects, team members, tasks, and completion records without an account or server connection.',
+  '프로젝트와 업무 기준 시간대는 이 기기의 앱 저장소에 보관합니다. 개발자는 프로젝트, 참여인력 이름, 파일 경로를 자동 수집하지 않습니다. 광고·행동 추적·자동 오류 보고 기능은 없습니다.':
+    'Projects and the business time zone are saved in this app on your device. The developer does not automatically collect project contents, team member names, or file paths. The app has no advertising, behavioral tracking, or automatic crash reporting.',
+  '파일과 공유': 'Files and sharing',
+  '가져온 파일은 새 프로젝트 사본으로 저장합니다. 내보내기는 앱 캐시에 파일을 만든 뒤 OS 공유 시트를 엽니다. 사용자가 선택한 앱·저장 서비스에 파일이 전달될 수 있습니다. 파일에는 앱 자체의 암호화나 비밀번호 보호가 없습니다.':
+    'Imported files are saved as new project copies. Exporting creates a file in the app cache and opens the system share sheet. The app or storage service you choose may receive the file. PM Canvas does not encrypt or password-protect these files.',
+  '보관과 삭제': 'Retention and deletion',
+  '프로젝트를 삭제하거나 앱·앱 데이터를 제거하면 기기의 자료를 잃을 수 있습니다. 필요한 프로젝트는 미리 파일로 내보내세요. 다른 곳에 저장·공유한 사본은 따로 관리해야 합니다. 개발자는 기기의 자료를 원격으로 삭제할 수 없습니다.':
+    'Deleting a project, the app, or its storage may remove data from this device. Export projects you want to keep first. Manage copies stored or shared elsewhere separately. The developer cannot remotely delete data on your device.',
+  '지원 문의는 PM Canvas GitHub Issues에서 받습니다. 공개 게시판이므로 프로젝트 원본, 참여인력 개인정보, 비밀번호나 인증 키를 게시하지 마세요.':
+    "Contact PM Canvas through GitHub Issues. Keep project files, team members' personal information, passwords, and authentication keys out of public posts.",
+  '개인정보처리방침 전문': 'Full privacy policy',
+  '지원 문의': 'Contact support',
+  'MIT 라이선스': 'MIT License',
+  시행일: 'Effective date',
   개발자: 'Developer',
   문의: 'Support',
   라이선스: 'License',
