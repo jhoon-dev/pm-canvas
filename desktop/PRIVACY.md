@@ -4,11 +4,9 @@
 
 개발자 / Developer: jhoon-dev
 
-브랜드 / Brand: Toolmoa
+이 페이지의 본문은 Windows·macOS용 PM Canvas의 방침입니다. iPhone·Android용 PM Canvas의 방침은 [모바일 개인정보처리방침](https://jhoon-dev.github.io/pm-canvas/mobile.html)에서 확인할 수 있으며 앱 안에서도 오프라인으로 제공됩니다. 모바일 앱은 프로젝트를 기기에 저장하며 개발자 서버로 자동 수집·전송하지 않습니다. 사용자가 내보내기·공유 대상으로 선택한 서비스는 해당 서비스의 방침에 따라 파일을 처리합니다.
 
-이 페이지의 본문은 Windows·macOS용 PM Canvas의 방침입니다. iPhone·Android용 PM Canvas의 방침은 [모바일 개인정보처리방침](../mobile/PRIVACY.md)에서 확인할 수 있으며 앱 안에서도 오프라인으로 제공됩니다. 모바일 앱은 프로젝트를 기기에 저장하며 개발자 서버로 자동 수집·전송하지 않습니다. 사용자가 내보내기·공유 대상으로 선택한 서비스는 해당 서비스의 방침에 따라 파일을 처리합니다.
-
-The policy below covers PM Canvas for Windows and macOS. For PM Canvas on iPhone and Android, see the [mobile privacy policy](../mobile/PRIVACY.md), also available offline inside the app. Mobile projects remain on the device and are not automatically collected or sent to the developer's server. Services chosen by the user to export or share files process those files under their own policies.
+The policy below covers PM Canvas for Windows and macOS. For PM Canvas on iPhone and Android, see the [mobile privacy policy](https://jhoon-dev.github.io/pm-canvas/mobile.html), also available offline inside the app. Mobile projects remain on the device and are not automatically collected or sent to the developer's server. Services chosen by the user to export or share files process those files under their own policies.
 
 ## 한국어
 

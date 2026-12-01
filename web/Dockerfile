@@ -8,6 +8,7 @@ COPY --chown=node:node web/public ./public
 COPY --chown=node:node web/migrations ./migrations
 COPY --chown=node:node web/scripts ./scripts
 COPY --chown=node:node shared /app/shared
+COPY LICENSE /app/LICENSE
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD node -e "fetch('http://127.0.0.1:3000'+(process.env.BASE_PATH||'')+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

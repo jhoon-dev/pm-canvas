@@ -13,6 +13,8 @@ Node.js API와 PostgreSQL 18을 사용합니다. 프론트엔드는 빌드 없�
 
 웹 제품은 저장소의 `web/`에서 실행합니다. 공통 코드는 형제 `shared/`에 있으며 Docker 빌드 컨텍스트는 저장소 루트입니다.
 
+개발자 **jhoon-dev** · [문의](https://github.com/jhoon-dev/pm-canvas/issues) · [웹 개인정보 안내](https://jhoon-dev.github.io/pm-canvas/web.html) · [MIT 라이선스](../LICENSE)
+
 ## 설치
 
 Node.js 22.18 이상, 실행 중인 Docker와 Compose v2가 필요합니다.

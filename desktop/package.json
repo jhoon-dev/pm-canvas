@@ -118,6 +118,12 @@
       "app/navigation.js",
       "windows-profile.mjs"
     ],
+    "extraResources": [
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
     "asar": true,
     "win": {
       "icon": "build/icon.ico",
@@ -169,5 +175,5 @@
       "uuid": "11.1.1"
     }
   },
-  "brand": "Toolmoa"
+  "license": "MIT"
 }

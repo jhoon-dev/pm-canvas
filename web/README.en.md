@@ -8,6 +8,8 @@ A self-hosted team workspace for tasks, WBS, Gantt schedules and completion reco
 
 Use the web app for shared team data. Desktop and mobile are independent offline apps and do not synchronize with the server. See [product scope and priorities](../docs/product-scope.md).
 
+Developer **jhoon-dev** · [Support](https://github.com/jhoon-dev/pm-canvas/issues) · [Web privacy notice](https://jhoon-dev.github.io/pm-canvas/web.html) · [MIT License](../LICENSE)
+
 ## Install
 
 ```sh

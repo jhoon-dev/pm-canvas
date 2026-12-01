@@ -1,6 +1,6 @@
 # 데스크톱 서명·공증과 배포
 
-개발자 **jhoon-dev** · 브랜드 **Toolmoa** · 제품명 **PM Canvas** · App ID **`app.toolmoa.pmcanvas`**.
+개발자 **jhoon-dev** · 제품명 **PM Canvas** · App ID **`app.toolmoa.pmcanvas`**.
 
 ## 공개 배포 정책
 

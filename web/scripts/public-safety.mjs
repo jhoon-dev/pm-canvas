@@ -12,6 +12,7 @@ const publicConfig = new Set(['config/auth.example.json', 'config/mail.example.j
 const documentationHosts = new Set([
   'github.com',
   'docs.github.com',
+  'jhoon-dev.github.io',
   'raw.githubusercontent.com',
   'learn.microsoft.com',
   'privacy.microsoft.com',

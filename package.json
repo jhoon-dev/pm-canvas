@@ -29,5 +29,5 @@
     "manuals:capture": "node scripts/manuals/capture-release-manuals.mjs"
   },
   "author": "jhoon-dev",
-  "brand": "Toolmoa"
+  "license": "MIT"
 }

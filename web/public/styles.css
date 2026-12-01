@@ -1,1 +1,12 @@
 @import url('../../shared/browser/styles.css');
+.project-information {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  color: #52667d;
+  font-size: 12px;
+}
+.project-information a {
+  color: inherit;
+  text-decoration: underline;
+}

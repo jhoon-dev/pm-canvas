@@ -9,6 +9,7 @@ COPY web/package.json /app/web/package.json
 COPY web/server /app/web/server
 COPY web/migrations /app/web/migrations
 COPY shared /app/shared
+COPY LICENSE /app/LICENSE
 RUN node --version
 WORKDIR /app/web
 USER 1000:1000

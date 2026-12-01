@@ -566,10 +566,12 @@ try {
   await nativeCommand(application, 'privacy');
   await expect
     .poll(() => application.evaluate(() => globalThis.__releasePages))
-    .toEqual([
-      futureRelease,
-      'https://github.com/jhoon-dev/pm-canvas/blob/main/desktop/PRIVACY.md',
-    ]);
+    .toEqual([futureRelease, 'https://jhoon-dev.github.io/pm-canvas/desktop.html']);
+  await page.evaluate(() => window.desktop.openSupport());
+  assert.equal(
+    (await application.evaluate(() => globalThis.__releasePages)).at(-1),
+    'https://github.com/jhoon-dev/pm-canvas/issues',
+  );
   assert.deepEqual(await page.evaluate(() => window.desktop.snapshot()), beforePrivacy);
   assert.deepEqual((await page.evaluate(() => window.desktop.snapshot())).project, finalProject);
   await application.evaluate(({ shell }) => {
@@ -580,7 +582,7 @@ try {
   assert.equal(info.version, JSON.parse(readFileSync(path.join(root, 'package.json'))).version);
   assert.equal(info.displayName, 'PM Canvas');
   assert.equal(info.developer, 'jhoon-dev');
-  assert.equal(info.brand, 'Toolmoa');
+  assert.equal(info.license, 'MIT');
   await assert.rejects(
     page.evaluate(() => window.desktop.setLanguage('invalid')),
     /언어/,

@@ -1,6 +1,11 @@
 import desktop from './desktop-en.js';
 // UI literals only. User-entered content never passes through this catalog.
 export default {
+  개발자: 'Developer',
+  문의: 'Support',
+  라이선스: 'License',
+  '개인정보 안내': 'Privacy notice',
+  '개인정보 및 법적 안내': 'Privacy and legal notices',
   'AI 연결 설정': 'AI connection settings',
   'AI 모델': 'AI model',
   '등록된 API 키 삭제': 'Delete the saved API key',

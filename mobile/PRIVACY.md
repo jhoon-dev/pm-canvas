@@ -4,8 +4,6 @@
 
 개발자 / Developer: jhoon-dev
 
-브랜드 / Brand: Toolmoa
-
 ## 한국어
 
 이 방침은 iPhone·iPad·Android용 PM Canvas에 적용됩니다. 앱은 계정이나 서버 연결 없이 프로젝트·참여인력·업무·일정·메모·예상 공수와 완료 기록을 관리합니다. 참여인력 이름과 메모에는 개인정보가 포함될 수 있습니다.

@@ -1,13 +1,15 @@
 # PM Canvas — iPhone·Android
 
 [버전별 사용 매뉴얼](../docs/manuals/mobile/0.3.2/README.ko.md)
-Developer **jhoon-dev** · Brand **Toolmoa** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../README.md#제품-식별표기-규칙)을 따릅니다. iOS·Android의 홈 화면 이름도 `PM Canvas`입니다.
+Developer **jhoon-dev** · App ID **`app.toolmoa.pmcanvas`** · Display Name **PM Canvas**. [제품 식별·표기 규칙](../docs/product-identity.md)을 따릅니다. iOS·Android의 홈 화면 이름도 `PM Canvas`입니다.
 
 iPhone과 Android에서 사용하는 오프라인 프로젝트 관리 앱입니다. Capacitor 8의 네이티브 프로젝트와 휴대폰 전용 화면을 포함합니다. 공통 계산·검증·편집 코드는 `shared/`에서 가져오며 웹 서버나 Electron에 의존하지 않습니다.
 
 개인의 독립적인 계획과 완료 기록 관리에 사용합니다. 가져온 파일은 별도 사본이며 팀 서버의 업무를 갱신하지 않습니다. 팀의 같은 데이터를 여러 기기에서 수정하려면 웹을 사용하세요. [제품 선택과 기능 범위](../docs/product-scope.md)
 
-[개인정보처리방침 / Privacy policy](PRIVACY.md)은 프로젝트 목록과 설정 · 파일 화면에서 오프라인으로도 확인할 수 있습니다.
+[개인정보처리방침 / Privacy policy](https://jhoon-dev.github.io/pm-canvas/mobile.html) · [문의 / Support](https://github.com/jhoon-dev/pm-canvas/issues) · [MIT License](../LICENSE)
+
+프로젝트 목록과 설정 · 파일 화면에서도 개인정보처리방침을 오프라인으로 확인할 수 있습니다.
 
 ## 기능
 
@@ -111,7 +113,7 @@ CI는 브라우저 검증과 개발용 Android APK 빌드, Mac에서 iPhone 시�
 
 2026-10-30 Windows에서 모델·저장소 테스트 8개, Android Chromium·iPhone WebKit 시나리오 8개, 포맷·공개 파일·의존성 검사와 개발용 Android APK 빌드를 통과했습니다. 생성한 APK의 앱 ID·서명과 최신 화면 번들 일치도 확인했습니다. 2026-10-31 [Mac CI의 iPhone 네이티브 검증](https://github.com/jhoon-dev/pm-canvas/actions/runs/41157141725)에서 실제 시뮬레이터의 개인정보처리방침·프로젝트 생성·종료 후 복원 테스트와 기기용 아카이브 빌드를 통과했습니다. 당시 검증에는 실제 기기와 Store 서명·업로드가 포함되지 않았습니다.
 
-출시 식별자는 macOS·iOS·Android 모두 `app.toolmoa.pmcanvas`입니다. 2026-11-01 [새 PM Canvas 앱 레코드](https://appstoreconnect.apple.com/apps/6829387538/distribution/info)(Apple ID `6829387538`, SKU `PMCanvas-ToolMoa`)를 iOS·macOS 공통으로 등록했습니다. 이전 앱의 iOS·macOS 심사 제출을 취소하고 앱 레코드를 삭제했으며 새 레코드만 출시 대상으로 사용합니다. 새 App ID용 iOS 배포 프로파일을 기존 배포 환경에 등록했습니다. [iPhone·iPad 네이티브 스크린샷 검증](https://github.com/jhoon-dev/pm-canvas/actions/runs/41293586331)과 [모바일 네이티브 검증](https://github.com/jhoon-dev/pm-canvas/actions/runs/41293586282)이 통과했으며, 필수 검사를 통과한 PR #32를 병합한 뒤 [main의 iOS 서명·업로드 워크플로](https://github.com/jhoon-dev/pm-canvas/actions/runs/41296552107)에서 iPhone·iPad 검증과 **0.1.0 (20.1)** 서명·Apple 검증·업로드가 모두 성공했습니다. 소스 커밋은 `fb3e1a8f132bb0048b66b64e0fa90521e34b818c`, IPA SHA-256은 `7821ddfca54edc45a5152804eebe96ae2ccb7889b8fca677e6b29d951bfca120`입니다. Apple 처리도 완료했습니다. App Review 제출·공개 출시는 아직 완료하지 않았습니다.
+출시 식별자는 macOS·iOS·Android 모두 `app.toolmoa.pmcanvas`입니다. 2026-11-01 [새 PM Canvas 앱 레코드](https://appstoreconnect.apple.com/apps/6829387538/distribution/info)(Apple ID `6829387538`)를 iOS·macOS 공통으로 등록했습니다. 이전 앱의 iOS·macOS 심사 제출을 취소하고 앱 레코드를 삭제했으며 새 레코드만 출시 대상으로 사용합니다. 새 App ID용 iOS 배포 프로파일을 기존 배포 환경에 등록했습니다. [iPhone·iPad 네이티브 스크린샷 검증](https://github.com/jhoon-dev/pm-canvas/actions/runs/41293586331)과 [모바일 네이티브 검증](https://github.com/jhoon-dev/pm-canvas/actions/runs/41293586282)이 통과했으며, 필수 검사를 통과한 PR #32를 병합한 뒤 [main의 iOS 서명·업로드 워크플로](https://github.com/jhoon-dev/pm-canvas/actions/runs/41296552107)에서 iPhone·iPad 검증과 **0.1.0 (20.1)** 서명·Apple 검증·업로드가 모두 성공했습니다. 소스 커밋은 `fb3e1a8f132bb0048b66b64e0fa90521e34b818c`, IPA SHA-256은 `7821ddfca54edc45a5152804eebe96ae2ccb7889b8fca677e6b29d951bfca120`입니다. Apple 처리도 완료했습니다. App Review 제출·공개 출시는 아직 완료하지 않았습니다.
 
 10월 30~31일의 네이티브 검증은 변경 전 식별자로 실행한 기록입니다. 과거 결과 JSON과 APK 해시는 그대로 보존하며 새 식별자의 네이티브 검증 결과로 간주하지 않습니다.
 
