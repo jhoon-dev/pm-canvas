@@ -1,6 +1,6 @@
 {
   "name": "pmcanvas-mobile",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Offline PM Canvas for iPhone and Android",
@@ -50,7 +50,7 @@
   },
   "overrides": {
     "picomatch": "$picomatch",
-    "glob": "14.0.3",
+    "glob": "14.0.7",
     "minimatch": "11.0.3",
     "uuid": "11.1.1"
   },

@@ -1,6 +1,6 @@
 {
   "name": "pmcanvas-desktop",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "private": true,
   "description": "Offline project planning for Windows and macOS",
   "author": "jhoon-dev",
@@ -164,7 +164,7 @@
     "picomatch": "$picomatch",
     "@electron/asar": "4.3.1",
     "@electron/universal": "3.0.6",
-    "glob@>=9.0.0": "14.0.3",
+    "glob@>=9.0.0": "14.0.7",
     "minimatch": "11.0.3",
     "exceljs": {
       "uuid": "11.1.1"

@@ -1,4 +1,4 @@
-# PM Canvas 1.10.0 — Windows·macOS
+# PM Canvas 1.11.0 — Windows·macOS
 
 [English](README.en.md)
 

@@ -1,9 +1,18 @@
 # 변경 이력
 
-## 미출시 / Unreleased
+## 0.23.0
 
-- 한국어와 영어 중 브라우저의 선호 언어를 기본으로 사용합니다. 지원되는 선호 언어가 없으면 영어를 표시합니다. 로그인과 워크스페이스에서 언어를 직접 선택하거나 시스템 기본값으로 돌아갈 수 있습니다.
-- The interface follows the browser's preferred Korean or English language and falls back to English. The sign-in and workspace menus offer both languages and a System default option.
+### 한국어
+
+- 브라우저의 선호 언어에 따라 한국어 또는 영어를 표시하며, 지원 언어가 없으면 영어를 사용합니다. 로그인과 워크스페이스에서 언어를 직접 선택하거나 시스템 기본값으로 돌아갈 수 있습니다.
+- 개발자 **jhoon-dev**, GitHub Issues 문의, GitHub Pages 개인정보 및 법적 안내, MIT 라이선스를 앱과 문서에 연결했습니다. ToolMoa 브랜드 표기를 제거했습니다.
+- 서버 설치, 업데이트, 복원 안내를 한국어와 영어로 제공합니다.
+
+### English
+
+- The interface follows the browser preference for Korean or English and falls back to English. Choose a language on the sign-in or workspace screen, or return to System default.
+- The app and documentation link to developer **jhoon-dev**, support through GitHub Issues, legal notices on GitHub Pages, and the MIT license. ToolMoa branding was removed.
+- Server installation, upgrade, and recovery guides are available in Korean and English.
 
 ## 0.22.3
 

@@ -67,6 +67,15 @@ assert.equal(
 const version = pkg.version;
 assert.match(version, /^\d+\.\d+\.\d+$/);
 const tag = 'desktop-v' + version;
+const sourceChangelog = JSON.parse(
+  gh(['api', 'repos/jhoon-dev/pm-canvas/contents/desktop/CHANGELOG.md?ref=' + commit]),
+);
+const versionChanges = Buffer.from(sourceChangelog.content, 'base64')
+  .toString('utf8')
+  .split(/^## /m)
+  .find((section) => section.startsWith(version + '\n'));
+const [, koreanChanges, englishChanges] =
+  versionChanges?.split(/^### (?:한국어|English)\s*$/m) ?? [];
 const findRelease = () =>
   editableReleaseDraft(
     JSON.parse(gh(['api', 'repos/jhoon-dev/pm-canvas/releases?per_page=100'])),
@@ -152,12 +161,15 @@ const targets = plan.platforms
 const trust = 'Developer ID 서명·Gatekeeper·공증 티켓을 DMG와 ZIP의 앱에서 확인했습니다.';
 fs.writeFileSync(
   notes,
-  `# PM Canvas ${version}\n\n## 한국어\n\n${targets} 설치 파일과 SHA-256을 제공합니다. ${trust}\n\n` +
+  `# PM Canvas ${version}\n\n## 한국어\n\n` +
+    (koreanChanges ? koreanChanges.trim() + '\n\n' : '') +
+    `${targets} 설치 파일과 SHA-256을 제공합니다. ${trust}\n\n` +
     `검증: 선택한 ${evidence.length}개 운영체제/아키텍처에서 0.7.1 설치 → ${version} 업데이트 → 제거 → 재설치를 실제 수행하고 ` +
     '프로젝트·복구·언어·시간대·완료 기록·계층·기준 계획 보존을 확인했습니다. 상세 결과는 install-validation JSON을 확인하세요. ' +
     '프로젝트를 설치 폴더 밖에 저장하고 앱을 종료한 뒤 설치하세요. 파일 옵션 → 앱 설정 → 업데이트 확인에서 새 버전을 확인하고 업데이트를 진행할 수 있습니다.\n\n' +
     '이전 저장소 주소를 사용하는 앱에서 업데이트 확인이 실패하면 이 릴리스의 서명·공증된 Mac 설치 파일을 사용하세요. Windows EXE 사용자는 Microsoft Store로 전환하세요. [기존 설치본 전환 안내](https://github.com/jhoon-dev/pm-canvas/blob/main/desktop/README.md)\n\n' +
     '## English\n\n' +
+    (englishChanges ? englishChanges.trim() + '\n\n' : '') +
     'This release includes Developer ID-signed and notarized DMG and ZIP installers for Apple Silicon and Intel Macs, with SHA-256 checksums. Gatekeeper and the notarization tickets were verified for both formats.\n\n' +
     `Installation checks on ${evidence.length} OS and architecture combinations covered upgrading from 0.7.1 to ${version}, uninstalling, and reinstalling. ` +
     'Projects, recovery data, language and time zone preferences, completion records, hierarchies, and baselines were preserved. See the install-validation JSON for details.\n\n' +
