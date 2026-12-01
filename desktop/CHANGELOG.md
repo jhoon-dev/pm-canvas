@@ -8,6 +8,7 @@
 - 저장하지 않은 프로젝트를 복구할 때도 저장된 언어로 안내합니다.
 - 제품 정보에 개발자 **jhoon-dev**, GitHub Issues 문의, GitHub Pages 개인정보처리방침 및 MIT 라이선스를 표시합니다. 사용자 화면과 문서에서 ToolMoa 표기를 제거했습니다.
 - GitHub README와 설치·스토어 배포 문서를 한국어와 영어로 제공합니다.
+- 보안 권고가 적용되는 간접 의존성 `glob`을 패치 버전으로 업데이트했습니다.
 
 ### English
 
@@ -15,6 +16,7 @@
 - Recovery messages use the saved interface language when reopening unsaved projects.
 - Product information lists developer **jhoon-dev**, support through GitHub Issues, the privacy policy on GitHub Pages, and the MIT license. ToolMoa branding was removed from the interface and documentation.
 - GitHub READMEs and installation and store deployment guides are available in Korean and English.
+- Updated the transitive `glob` dependency to a patched release.
 
 ## 1.10.2
 
