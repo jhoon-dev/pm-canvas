@@ -58,15 +58,16 @@ import {
 } from './shared/view-ui.js';
 
 const api = window.desktop;
+const appSettings = (await api.settings?.()) || {};
+const systemLanguage = appSettings.systemLanguage || browserLanguage();
+setLanguage(configuredLanguage(systemLanguage));
+await api.setLanguage?.(getLanguage());
 const messageUI = createMessageDialog({ ui });
 api.onDialog?.(async (request) => {
   const response = await messageUI.show(request);
   await api.respondDialog(request.id, response);
 });
 await api.dialogsReady?.();
-const appSettings = (await api.settings?.()) || {};
-const systemLanguage = appSettings.systemLanguage || browserLanguage();
-setLanguage(configuredLanguage(systemLanguage));
 const applicationInfo = (await api.info?.()) || {
   displayName: 'PM Canvas',
   version: '—',
@@ -1511,7 +1512,6 @@ $('#languageSelect').onchange = async (event) => {
     setBusy(false);
   }
 };
-await api.setLanguage?.(getLanguage());
 window.addEventListener('focus', () => refreshDate());
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshDate();

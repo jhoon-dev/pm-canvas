@@ -397,7 +397,15 @@ else {
       });
       window.webContents.on('render-process-gone', () => appDialogs.reset());
       window.on('closed', () => appDialogs.reset());
-      handle('dialogsReady', () => appDialogs.connect(), false);
+      const startupDialogs = Promise.withResolvers();
+      handle(
+        'dialogsReady',
+        () => {
+          appDialogs.connect();
+          startupDialogs.resolve();
+        },
+        false,
+      );
       handle('dialogResponse', (id, response) => appDialogs.respond(id, response), false);
       window.webContents.on('will-navigate', (event, url) => {
         if (url !== APP_URL) event.preventDefault();
@@ -889,6 +897,8 @@ else {
         });
       });
       await window.loadURL(APP_URL);
+      // The renderer applies the stored language before connecting its dialogs.
+      await startupDialogs.promise;
       try {
         const recovery = document.recovery();
         if (recovery?.workspace) {
