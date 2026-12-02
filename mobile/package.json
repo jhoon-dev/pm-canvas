@@ -52,7 +52,7 @@
     "picomatch": "$picomatch",
     "glob": "14.0.7",
     "minimatch": "11.0.8",
-    "tar": "8.0.0",
+    "tar": "8.0.2",
     "uuid": "11.1.1"
   },
   "author": "jhoon-dev",
