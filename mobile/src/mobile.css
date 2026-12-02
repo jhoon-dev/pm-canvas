@@ -120,7 +120,6 @@ textarea:focus-visible {
 }
 .workspace-brand img {
   flex: 0 0 30px;
-  border-radius: 22%;
   object-fit: contain;
 }
 .workspace-brand > span {
