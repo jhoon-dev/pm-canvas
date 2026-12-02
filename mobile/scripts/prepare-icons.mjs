@@ -29,26 +29,35 @@ const { background } = JSON.parse(
 assert.match(background, /^#[a-f0-9]{6}$/i);
 const desktopOnly = process.argv.includes('--desktop');
 const image = `data:image/png;base64,${original.toString('base64')}`;
-const artwork = (inset = 0) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><image href="${image}" x="${inset}" y="${inset}" width="${1024 - inset * 2}" height="${1024 - inset * 2}"/></svg>`;
-const svg = artwork();
+function artwork({ inset = 0, rounded = false } = {}) {
+  const size = 1024 - inset * 2;
+  const bounds = `x="${inset}" y="${inset}" width="${size}" height="${size}"`;
+  const clip = rounded
+    ? `<clipPath id="corners"><rect ${bounds} rx="${size * 0.22}"/></clipPath>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${clip}<image href="${image}" ${bounds}${rounded ? ' clip-path="url(#corners)"' : ''}/></svg>`;
+}
+const roundedIcon = artwork({ rounded: true });
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
-  async function png(size, content = svg, color = background) {
+  async function png(size, content = roundedIcon, color = 'transparent') {
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(
       `<style>html,body{margin:0;width:100%;height:100%;background:${color}}svg{width:100%;height:100%}</style>${content}`,
     );
-    return page.screenshot({ omitBackground: false });
+    return page.screenshot({ omitBackground: color === 'transparent' });
   }
-  async function render(relative, size, content = svg, color = background) {
+  async function render(relative, size, content, color) {
     const target = path.join(root, relative);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, await png(size, content, color));
   }
-  // macOS and iOS use byte-identical opaque 1024px artwork.
-  await writeFile(path.join(root, '../desktop/build/icon-mac.png'), original);
+  await render(
+    '../desktop/build/icon-mac.png',
+    1024,
+    artwork({ inset: 1024 * 0.08, rounded: true }),
+  );
   for (const [file, size] of [
     ['../desktop/ui/icon.png', 256],
     ['../desktop/build/store/StoreLogo.png', 50],
@@ -74,8 +83,9 @@ try {
   }
   await writeFile(path.join(root, '../desktop/build/icon.ico'), Buffer.concat([header, ...frames]));
   if (!desktopOnly) {
-    await writeFile(path.join(root, 'assets/icon.png'), original);
-    await writeFile(path.join(root, '../web/public/icon.png'), original);
+    const appIcon = await png(1024);
+    await writeFile(path.join(root, 'assets/icon.png'), appIcon);
+    await writeFile(path.join(root, '../web/public/icon.png'), appIcon);
     await writeFile(
       path.join(root, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'),
       original,
@@ -101,7 +111,8 @@ try {
       await render(
         `${res}mipmap-${density}/ic_launcher_foreground.png`,
         Math.round(size * 2.25),
-        artwork(208),
+        artwork({ inset: 208 }),
+        background,
       );
     }
     // Replace every template splash, including orientation variants, with the brand.
