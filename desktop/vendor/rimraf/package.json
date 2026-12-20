@@ -1,0 +1,8 @@
+{
+  "name": "rimraf",
+  "version": "2.6.3-pmcanvas.1",
+  "private": true,
+  "description": "Recursive deletion of literal paths for the desktop build's temp dependency",
+  "main": "index.cjs",
+  "license": "MIT"
+}
