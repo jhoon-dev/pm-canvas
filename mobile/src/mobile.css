@@ -155,7 +155,7 @@ textarea:focus-visible {
   right: 0;
   left: auto;
   top: 48px;
-  width: 244px;
+  width: min(244px, calc(100vw - var(--inset-left) - var(--inset-right) - 24px));
   max-height: 70dvh;
   overflow: auto;
 }
@@ -273,19 +273,19 @@ textarea:focus-visible {
   flex: 1 1 135px;
 }
 .workspace-filters input[type='search'],
+.workspace-filters input[type='date'],
 .workspace-filters select {
   width: 100%;
   max-width: none;
   min-width: 0;
+  height: 48px;
+  line-height: 1.5;
 }
 .workspace-filters .search-control {
   flex-basis: 100%;
 }
 .workspace-filters .report-date {
   display: grid;
-}
-.workspace-filters .report-date input {
-  width: 100%;
 }
 .workspace-filters .switch-label {
   display: flex;
@@ -557,6 +557,17 @@ textarea:focus-visible {
 .mobile-app .pm-table-scroll table {
   min-width: 650px;
 }
+.mobile-app .pm-management .mobile-record-table :where(td) {
+  min-width: 0;
+  white-space: nowrap;
+}
+.mobile-app .pm-management .mobile-record-table :is(.mobile-record-title, .mobile-record-owner) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mobile-app .pm-management .mobile-record-actions .button {
+  white-space: nowrap;
+}
 .mobile-app .pm-management form {
   max-width: 100%;
 }
@@ -690,13 +701,13 @@ textarea:focus-visible {
   position: fixed;
   inset: 0 auto 0 0;
   margin: 0;
-  width: min(340px, calc(100vw - 32px));
+  width: min(calc(340px + var(--inset-left)), calc(100vw - max(32px, var(--inset-right))));
   max-width: none;
   height: 100dvh;
   max-height: 100dvh;
   border: 0;
   border-radius: 0 18px 18px 0;
-  padding: 0 0 calc(20px + var(--inset-bottom));
+  padding: 0 0 calc(20px + var(--inset-bottom)) var(--inset-left);
   color: #26384d;
   overflow-y: auto;
 }
@@ -765,11 +776,14 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 dialog {
+  --dialog-left: max(16px, var(--inset-left));
+  --dialog-right: max(16px, var(--inset-right));
   color: #26384d;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #fff;
-  width: min(640px, calc(100% - 32px));
+  inset: var(--inset-top) var(--dialog-right) var(--inset-bottom) var(--dialog-left);
+  width: min(640px, calc(100% - var(--dialog-left) - var(--dialog-right)));
   max-height: calc(100dvh - 32px - var(--inset-top) - var(--inset-bottom));
   padding: 20px;
   box-shadow: 0 24px 100px #23345335;
@@ -778,19 +792,22 @@ dialog::backdrop {
   background: #19243b66;
 }
 #editor {
-  bottom: var(--editor-bottom, 0px);
+  --editor-bottom-inset: max(0px, calc(var(--inset-bottom) - var(--editor-bottom, 0px)));
+  --editor-height: calc(
+    var(--editor-viewport-height, 100dvh) -
+      max(0px, calc(var(--inset-top) - var(--editor-top, 0px))) - var(--editor-bottom-inset)
+  );
+  --editor-padding: clamp(6px, calc((var(--editor-height) - 170px) / 5), 16px);
+  top: max(var(--inset-top), var(--editor-top, 0px));
+  bottom: max(var(--inset-bottom), var(--editor-bottom, 0px));
   padding: 0;
   overflow: hidden;
-  max-height: calc(
-    var(--editor-viewport-height, 100dvh) - 24px - var(--inset-top) - var(--inset-bottom)
-  );
+  max-height: calc(var(--editor-height) - 16px);
 }
 #editorForm {
   display: flex;
   flex-direction: column;
-  max-height: calc(
-    var(--editor-viewport-height, 100dvh) - 26px - var(--inset-top) - var(--inset-bottom)
-  );
+  max-height: calc(var(--editor-height) - 18px);
 }
 .dialog-head {
   display: flex;
@@ -806,10 +823,13 @@ dialog::backdrop {
   min-width: 0;
   margin: 0;
 }
+#editor .dialog-head {
+  padding-block: var(--editor-padding);
+}
 #editorBody {
   overflow-y: auto;
   min-height: 0;
-  padding: 20px;
+  padding: calc(var(--editor-padding) + 4px) 20px;
   overscroll-behavior: contain;
   scroll-padding: 16px;
 }
@@ -913,6 +933,9 @@ dialog::backdrop {
 .dialog-actions > span {
   flex: 1;
 }
+#editor .dialog-actions {
+  padding-block: min(12px, var(--editor-padding));
+}
 #editor .dialog-actions .primary {
   min-width: 90px;
 }
@@ -952,7 +975,7 @@ dialog::backdrop {
   margin-bottom: 14px;
 }
 .excel-import-dialog {
-  width: min(780px, calc(100% - 24px));
+  width: min(780px, calc(100% - var(--dialog-left) - var(--dialog-right)));
   overflow: auto;
 }
 .excel-import-dialog > label,
@@ -966,7 +989,8 @@ dialog::backdrop {
   opacity: 1;
   text-align: left;
   position: fixed;
-  inset: auto 16px calc(16px + var(--inset-bottom));
+  inset: auto max(16px, var(--inset-right)) calc(16px + var(--inset-bottom))
+    max(16px, var(--inset-left));
   z-index: 1500;
   display: flex;
   align-items: center;
@@ -1099,8 +1123,8 @@ dialog::backdrop {
   .desktop-controls.date-only .date-caption {
     padding-bottom: 0;
   }
-  .workspace-filters > label:not(.switch-label) {
-    flex-basis: 100%;
+  .workspace-filters > label:not(.search-control, .switch-label) {
+    flex-basis: 150px;
   }
   .mobile-app .form-grid,
   .report-range {
@@ -1139,7 +1163,7 @@ dialog::backdrop {
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
-  .mobile-app .mobile-record-table td {
+  .mobile-app .pm-management .mobile-record-table td {
     display: block;
     min-width: 0;
     max-width: none;
@@ -1253,14 +1277,24 @@ dialog::backdrop {
     justify-content: flex-start;
   }
   #editor {
+    --editor-height: calc(
+      var(--editor-viewport-height, 100dvh) -
+        max(0px, calc(var(--inset-top) - var(--editor-top, 0px)))
+    );
     width: 100%;
     max-width: none;
-    top: auto;
+    inset: auto 0 var(--editor-bottom, 0px);
     margin: 0;
     border-radius: 18px 18px 0 0;
   }
+  #editor .dialog-head,
+  #editorBody,
+  #editor .dialog-actions,
+  #editor .error {
+    padding-inline: max(20px, var(--inset-left)) max(20px, var(--inset-right));
+  }
   #editor .dialog-actions {
-    padding-bottom: calc(12px + var(--inset-bottom));
+    padding-bottom: calc(min(12px, var(--editor-padding)) + var(--editor-bottom-inset));
   }
   .item-editor {
     grid-template-columns: minmax(0, 1fr) 20px 44px;
@@ -1356,7 +1390,8 @@ dialog::backdrop {
 }
 @media (min-width: 900px) {
   .mobile-app #content {
-    padding: 32px;
+    padding: 32px max(32px, var(--inset-right)) calc(32px + var(--inset-bottom))
+      max(32px, var(--inset-left));
   }
   .desktop-summary-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1368,15 +1403,15 @@ dialog::backdrop {
 @media (max-width: 360px) {
   .mobile-header.app-header {
     gap: 4px;
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: max(8px, var(--inset-left));
+    padding-right: max(8px, var(--inset-right));
   }
   .workspace-brand img {
     display: none;
   }
   .mobile-app #content {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: max(12px, var(--inset-left));
+    padding-right: max(12px, var(--inset-right));
   }
   .desktop-summary-grid {
     gap: 8px;

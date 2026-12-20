@@ -15,6 +15,32 @@ test('keeps the tablet editor actions above the keyboard', async ({ page }) => {
   expect(footer.y + footer.height).toBeLessThanOrEqual(1032);
 });
 
+test('leaves room for a complete input and actions above the landscape keyboard', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto('/');
+  await page.getByRole('button', { name: '＋ 새 프로젝트', exact: true }).click();
+  await page.evaluate(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--safe-area-inset-left', '47px');
+    style.setProperty('--safe-area-inset-right', '47px');
+    style.setProperty('--safe-area-inset-bottom', '21px');
+    style.setProperty('--editor-viewport-height', '190px');
+    style.setProperty('--editor-bottom', '200px');
+  });
+  const body = page.locator('#editorBody');
+  const field = body.locator('[name="name"]');
+  await field.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const bodyBox = await body.boundingBox();
+  const fieldBox = await field.boundingBox();
+  const footerBox = await page.locator('#editor .dialog-actions').boundingBox();
+  expect(fieldBox.y).toBeGreaterThanOrEqual(bodyBox.y - 1);
+  expect(fieldBox.y + fieldBox.height).toBeLessThanOrEqual(bodyBox.y + bodyBox.height + 1);
+  expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(190);
+  await expect(page.locator('#submitEditor')).toBeVisible();
+});
+
 test('task editor controls fit iPhone portrait and landscape, safe areas and keyboard sizes', async ({
   page,
 }, info) => {

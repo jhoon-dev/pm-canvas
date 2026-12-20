@@ -463,6 +463,7 @@ function updateEditorViewport() {
   const viewport = window.visualViewport;
   if (!viewport) return;
   document.documentElement.style.setProperty('--editor-viewport-height', `${viewport.height}px`);
+  document.documentElement.style.setProperty('--editor-top', `${viewport.offsetTop}px`);
   document.documentElement.style.setProperty(
     '--editor-bottom',
     `${Math.max(0, innerHeight - viewport.height - viewport.offsetTop)}px`,
