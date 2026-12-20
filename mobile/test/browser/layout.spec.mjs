@@ -148,6 +148,54 @@ test('task and personnel editors keep dates, item fields and actions usable in s
   expect((await page.locator('[name="allocation"]').boundingBox()).width).toBeGreaterThan(200);
 });
 
+test('task filters share a row when both controls fit without squeezing the date', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page, project({ longText: true }));
+  await move(page, 'tasks');
+  const search = page.locator('#search');
+  const owner = page.locator('#owner');
+  const date = page.locator('#projectReportDate');
+  await owner.selectOption('m0');
+  const ownerBox = await owner.boundingBox();
+  const dateBox = await date.boundingBox();
+  expect(Math.abs(ownerBox.y - dateBox.y)).toBeLessThan(1);
+  expect(dateBox.x).toBeGreaterThanOrEqual(ownerBox.x + ownerBox.width + 8);
+  expect(dateBox.width).toBeGreaterThanOrEqual(145);
+  expect((await search.boundingBox()).width).toBeGreaterThanOrEqual(310);
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect((await date.boundingBox()).y).toBeGreaterThan((await owner.boundingBox()).y);
+  await expect(owner).toHaveValue('m0');
+  await layoutFits(page);
+});
+
+test('landscape navigation and issue actions stay inside the safe area', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await start(page, project({ longText: true }));
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--safe-area-inset-left', '47px');
+    document.documentElement.style.setProperty('--safe-area-inset-right', '47px');
+  });
+  await page.getByRole('button', { name: '프로젝트 메뉴 열기', exact: true }).click();
+  const drawerLink = await page.locator('#workspaceNavigation a').first().boundingBox();
+  expect(drawerLink.x).toBeGreaterThanOrEqual(47);
+  await move(page, 'management');
+  const table = page.locator('#pmManagement .mobile-record-table');
+  expect(await table.evaluate((el) => el.parentElement.scrollWidth)).toBeLessThanOrEqual(
+    (await table.evaluate((el) => el.parentElement.clientWidth)) + 1,
+  );
+  const edit = table.getByRole('button', { name: '수정', exact: true });
+  await expect(edit).toHaveCSS('white-space', 'nowrap');
+  await expect(table.locator('td[data-label="유형"]')).toHaveCSS('white-space', 'nowrap');
+  await expect(table.locator('td[data-label="기한"]')).toHaveCSS('white-space', 'nowrap');
+  const editBox = await edit.boundingBox();
+  expect(editBox.x + editBox.width).toBeLessThanOrEqual(844 - 47);
+  await edit.click();
+  await expect(page.locator('.mobile-form-actions')).toBeVisible();
+});
+
 test('calendar selectors, report filters and management actions align without clipping', async ({
   page,
 }) => {

@@ -176,6 +176,7 @@ export class ProjectTools {
     // Keep every desktop field and action in the DOM. On phones the same row
     // becomes a labeled record, so actions never disappear beyond the viewport.
     const titleHeadings = ['제목', '마일스톤명', '기간', '인력'].map((label) => ui(label));
+    const ownerHeading = ui('담당자');
     for (const table of host.querySelectorAll('table')) {
       const headings = [...table.querySelectorAll('thead th')].map((cell) =>
         cell.textContent.trim(),
@@ -184,8 +185,10 @@ export class ProjectTools {
       table.classList.add('mobile-record-table');
       for (const row of table.querySelectorAll('tbody tr')) {
         [...row.cells].forEach((cell, index) => {
-          cell.dataset.label = headings[index] || '';
-          cell.classList.toggle('mobile-record-title', titleHeadings.includes(headings[index]));
+          const heading = headings[index] || '';
+          cell.dataset.label = heading;
+          cell.classList.toggle('mobile-record-title', titleHeadings.includes(heading));
+          cell.classList.toggle('mobile-record-owner', heading === ownerHeading);
           cell.classList.toggle('mobile-record-actions', Boolean(cell.querySelector('button')));
           if (/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(cell.textContent.trim())) {
             const date = new Date(cell.textContent.trim());
